@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kākāpō's Advanced English Reading &amp; Writing Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Phase 2: Macron-Verified Typography (Lora native 700 + Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* Phase 6: Smartphone Touch-Scroll Lock */
+        html, body {
+            touch-action: pan-y !important;
+            overscroll-behavior-y: none;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #ecf7f2; /* Soft Pounamu Fern-Mist */
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Phase 2: Macron-Safe Serif Headings (zero faux-bold synthesis, crisp Kākāpō macrons) */
+        h1, h2, h3, .serif-heading {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        /* Phase 1: Pounamu Fern-Mist Botanical & Literary Atlas Grid (22px dot-grid + 88px atlas lines) */
+        .pounamu-grid {
+            background-image:
+                radial-gradient(rgba(13, 148, 136, 0.16) 1.25px, transparent 1.25px),
+                linear-gradient(to bottom, transparent 87px, rgba(16, 128, 94, 0.11) 88px),
+                linear-gradient(to right, rgba(13, 148, 136, 0.09) 1px, transparent 1px);
+            background-size: 22px 22px, 88px 88px, 88px 88px;
+            z-index: 0;
+        }
+
+        .pounamu-halo {
+            position: absolute;
+            top: -12%;
+            left: -8%;
+            width: 360px;
+            height: 360px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(13, 148, 136, 0.10) 40%, rgba(236, 247, 242, 0) 72%);
+            border-radius: 50%;
+            animation: pulse-halo 5.5s infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes pulse-halo {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.18); }
+        }
+
+        .animate-float { animation: float 4s ease-in-out infinite; transform-origin: bottom center; }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1) rotate(-1deg); }
+            50% { transform: translateY(-11px) scale(1.02) rotate(1deg); }
+            100% { transform: translateY(0px) scale(1) rotate(-1deg); }
+        }
+
+        .animate-bounce-fast { animation: bounce-fast 0.58s infinite; }
+        @keyframes bounce-fast {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+
+        .animate-pulse-glow { animation: pulse-glow 2.6s infinite alternate; }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 14px rgba(16, 185, 129, 0.24); }
+            100% { box-shadow: 0 0 32px rgba(13, 148, 136, 0.40); }
+        }
+
+        .game-btn {
+            box-shadow: 0 5px 0px rgba(6, 78, 59, 0.18);
+            transition: all 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+            touch-action: pan-y !important;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(5px) !important;
+            box-shadow: 0 0px 0px rgba(6, 78, 59, 0.18) !important;
+        }
+        .level-locked { filter: grayscale(100%) opacity(0.58); pointer-events: none; }
+
+        .error-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+            40%, 60% { transform: translate3d(8px, 0, 0); }
+        }
+
+        .screen-container { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease-in-out; }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: pop 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 100;
+            font-size: 2rem;
+        }
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.45) rotate(var(--rot)); opacity: 0; }
+        }
+
+        .star-filled {
+            filter: grayscale(0%) opacity(1) drop-shadow(0 0 6px #f59e0b);
+            transform: scale(1.12);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .star-empty {
+            filter: grayscale(100%) opacity(0.32);
+            transform: scale(0.9);
+            transition: all 0.3s;
+        }
+
+        /* Phase 6: Unobstructed Smartphone Scroll System */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto !important;
+            overflow-x: hidden;
+            height: 100%;
+        }
+        .scroll-area * {
+            touch-action: pan-y !important;
+        }
+        .scroll-area::-webkit-scrollbar { width: 10px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(16, 128, 94, 0.09); border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(13, 148, 136, 0.42); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+
+        /* Phase 3: Unified Amber Active-Narration Halo */
+        .tts-active {
+            box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.52) !important;
+            border-color: #d97706 !important;
+            transform: scale(1.015);
+            transition: all 0.22s ease-in-out;
+        }
+
+        .speech-bubble { position: relative; }
+        .speech-bubble::after {
+            content: ''; position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+            border-width: 18px 18px 0; border-style: solid; border-color: white transparent transparent transparent;
+            display: block; width: 0; z-index: 1;
+        }
+        .speech-bubble::before {
+            content: ''; position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%);
+            border-width: 24px 24px 0; border-style: solid; border-color: #6ee7b7 transparent transparent transparent;
+            display: block; width: 0; z-index: 0;
+        }
+
+        .nature-element {
+            position: absolute;
+            opacity: 0.34;
+            animation: drift linear infinite;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 3rem;
+            filter: drop-shadow(0 4px 6px rgba(6, 78, 59, 0.08));
+        }
+        @keyframes drift {
+            from { transform: translateX(-20vw) rotate(0deg); }
+            to { transform: translateX(120vw) rotate(360deg); }
+        }
+
+        #level-visual div { font-size: 3.25rem !important; line-height: 1 !important; }
+        @media (min-width: 640px) { #level-visual div { font-size: 4.75rem !important; } }
+    </style>
+</head>
+<body>
+
+    <!-- Phase 1: Pounamu Fern-Mist Botanical & Literary Atlas Backdrop -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden pounamu-grid">
+        <div class="pounamu-halo"></div>
+        <div class="nature-element" style="top: 13%; animation-duration: 50s; font-size: 3.4rem;">🌿</div>
+        <div class="nature-element" style="top: 35%; animation-duration: 64s; animation-delay: -22s; font-size: 3.0rem;">📖</div>
+        <div class="nature-element" style="top: 58%; animation-duration: 54s; animation-delay: -11s; font-size: 3.3rem;">🪶</div>
+        <div class="nature-element" style="top: 79%; animation-duration: 70s; animation-delay: -31s; font-size: 3.0rem;">✒️</div>
+        <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-emerald-100/75 to-transparent opacity-80"></div>
+    </div>
+
+    <!-- Phase 1: 10 Endemic & Native Aotearoa Wildlife SVGs (Pure Solid Geometry, Zero <defs> or Gradient IDs) -->
+    <!-- 1. Flagship Kākāpō (Hub Badge, Stage 1, Finale) -->
+    <template id="svg-kakapo">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Kākāpō mascot">
+            <path d="M46,95 L43,109 M43,109 L36,110 M43,109 L49,111" stroke="#6b6352" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M72,95 L75,109 M75,109 L69,111 M75,109 L82,110" stroke="#6b6352" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M36,88 L20,104 L36,98 L28,108 L46,96 Z" fill="#3f622c"/>
+            <ellipse cx="60" cy="68" rx="34" ry="34" fill="#557d36"/>
+            <path d="M30,58 C24,74 34,92 52,92 C48,76 46,62 30,58 Z" fill="#46692b"/>
+            <path d="M88,58 C94,74 84,92 68,92 C72,76 74,62 88,58 Z" fill="#46692b"/>
+            <ellipse cx="60" cy="74" rx="21" ry="22" fill="#82a94b"/>
+            <path d="M48,70 Q53,75 58,70 M62,70 Q67,75 72,70 M52,81 Q57,86 62,81 M64,81 Q69,86 73,81" stroke="#4d7030" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.65"/>
+            <circle cx="60" cy="40" r="23" fill="#638e3d"/>
+            <ellipse cx="60" cy="43" rx="18" ry="15" fill="#b4cf73"/>
+            <ellipse cx="52" cy="42" rx="8.5" ry="9" fill="#d3e39b" opacity="0.85"/>
+            <ellipse cx="68" cy="42" rx="8.5" ry="9" fill="#d3e39b" opacity="0.85"/>
+            <circle cx="51" cy="41" r="4.2" fill="#182214"/>
+            <circle cx="69" cy="41" r="4.2" fill="#182214"/>
+            <circle cx="52.4" cy="39.6" r="1.4" fill="#ffffff"/>
+            <circle cx="70.4" cy="39.6" r="1.4" fill="#ffffff"/>
+            <path d="M47,49 L39,52 M48,51 L41,56 M73,49 L81,52 M72,51 L79,56" stroke="#5b6e35" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M54,45 Q60,41 66,45 Q63,56 60,57 Q57,56 54,45 Z" fill="#dcd6c4" stroke="#8a8370" stroke-width="1.4"/>
+            <path d="M56,47 Q60,49 64,47" stroke="#8a8370" stroke-width="1.1" fill="none"/>
+        </svg>
+    </template>
+    <!-- 2. Kekeno (New Zealand Fur Seal) -->
+    <template id="svg-kekeno">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Kekeno native fur seal">
+            <path d="M10,85 C30,95 70,95 80,70 C90,40 75,20 60,25 C50,28 45,45 35,55 C20,70 10,70 10,85 Z" fill="#4a4441"/>
+            <path d="M40,70 C50,85 70,80 60,65 Z" fill="#302c2a"/>
+            <circle cx="65" cy="35" r="3" fill="#000"/>
+            <circle cx="66" cy="34" r="1" fill="#fff"/>
+            <circle cx="80" cy="32" r="4" fill="#1a1a1a"/>
+            <path d="M82,35 L95,40 M82,38 L93,45" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </template>
+    <!-- 3. Kiwi -->
+    <template id="svg-kiwi">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Endemic Kiwi">
+            <path d="M40,75 L40,90 M35,90 L45,90 M60,75 L60,90 M55,90 L65,90" stroke="#d97736" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="50" cy="55" rx="35" ry="25" fill="#5c4033"/>
+            <circle cx="25" cy="45" r="15" fill="#5c4033"/>
+            <path d="M12,50 Q5,65 2,80" stroke="#e8c39e" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="42" r="2.5" fill="#000"/>
+            <circle cx="20.8" cy="41.2" r="0.9" fill="#fff"/>
+        </svg>
+    </template>
+    <!-- 4. Kererū (Endemic New Zealand Wood Pigeon — Replaces Legacy Domesticated Huntaway) -->
+    <template id="svg-kereru">
+        <svg viewBox="0 0 110 110" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Endemic Kererū native wood pigeon">
+            <!-- Red-pink legs & feet -->
+            <path d="M48,86 L46,99 M42,99 L51,99 M63,86 L65,99 M60,99 L69,99" stroke="#c0392b" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <!-- Slate-emerald tail feathers -->
+            <path d="M27,76 L11,93 L25,95 L41,82 Z" fill="#234e45"/>
+            <!-- Deep metallic teal-green back & body -->
+            <ellipse cx="56" cy="64" rx="29" ry="25" fill="#1e6b52"/>
+            <!-- Crisp white singlet breast -->
+            <path d="M52,48 C70,48 83,59 80,75 C73,87 54,89 44,80 C43,66 45,54 52,48 Z" fill="#f8fafc"/>
+            <!-- Bronze-plum folded wing -->
+            <path d="M27,57 C34,46 54,48 61,62 C52,75 34,76 27,57 Z" fill="#5b3256"/>
+            <path d="M32,60 C40,54 51,56 55,64" stroke="#2d7a61" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <!-- Iridescent emerald head & neck -->
+            <circle cx="68" cy="34" r="15" fill="#186049"/>
+            <path d="M56,42 C60,49 74,49 79,42 C74,47 62,48 56,42 Z" fill="#2e8b6a"/>
+            <!-- Crimson-orange eye ring & dark pupil -->
+            <circle cx="72" cy="31" r="3.4" fill="#d64531"/>
+            <circle cx="72.4" cy="31" r="1.8" fill="#111827"/>
+            <circle cx="73" cy="30.3" r="0.7" fill="#ffffff"/>
+            <!-- Characteristic red beak with pale tip -->
+            <path d="M81,31 L95,35 L82,39 Z" fill="#c0392b"/>
+            <path d="M90,33.5 L95,35 L90,36.5 Z" fill="#f5b041"/>
+        </svg>
+    </template>
+    <!-- 5. Kea -->
+    <template id="svg-kea">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Endemic Kea alpine parrot">
+            <path d="M40,80 L40,90 M55,80 L55,90" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+            <path d="M20,60 L5,85 L25,75 Z" fill="#4d5e3c"/>
+            <ellipse cx="45" cy="55" rx="25" ry="30" fill="#5e6b45"/>
+            <path d="M35,45 C50,45 65,70 45,80 Z" fill="#5e6b45"/>
+            <path d="M40,55 C55,55 60,70 45,75 Z" fill="#d95e16"/>
+            <circle cx="60" cy="35" r="18" fill="#5e6b45"/>
+            <path d="M75,30 C90,30 90,50 80,55 C85,45 80,40 75,40 Z" fill="#4a4a4a"/>
+            <circle cx="65" cy="32" r="2.5" fill="#000"/>
+            <circle cx="55" cy="40" r="4" fill="#d95e16" opacity="0.6"/>
+        </svg>
+    </template>
+    <!-- 6. Whio -->
+    <template id="svg-whio">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Endemic Whio blue duck">
+            <ellipse cx="50" cy="60" rx="35" ry="25" fill="#5A6B7C"/>
+            <circle cx="75" cy="40" r="15" fill="#5A6B7C"/>
+            <path d="M70,55 Q80,80 40,85 Z" fill="#8B4513"/>
+            <path d="M85,35 Q98,40 88,45 Z" fill="#E6DCC8"/>
+            <circle cx="78" cy="35" r="2.5" fill="#000"/>
+        </svg>
+    </template>
+    <!-- 7. Tūī -->
+    <template id="svg-tui">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Endemic Tūī">
+            <path d="M30,80 Q50,90 65,70 Q75,40 60,30 Q40,30 30,50 Z" fill="#1A2B3C"/>
+            <circle cx="55" cy="60" r="6" fill="#FFFFFF"/>
+            <circle cx="65" cy="35" r="2.2" fill="#000"/>
+            <path d="M68,32 Q85,35 68,40 Z" fill="#111"/>
+        </svg>
+    </template>
+    <!-- 8. Ruru -->
+    <template id="svg-ruru">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Native Ruru owl">
+            <ellipse cx="50" cy="65" rx="30" ry="25" fill="#5C4033"/>
+            <circle cx="50" cy="35" r="22" fill="#4A3020"/>
+            <circle cx="40" cy="35" r="8" fill="#F4C430"/>
+            <circle cx="60" cy="35" r="8" fill="#F4C430"/>
+            <circle cx="40" cy="35" r="3" fill="#000"/>
+            <circle cx="60" cy="35" r="3" fill="#000"/>
+            <path d="M45,45 L55,45 L50,55 Z" fill="#111"/>
+        </svg>
+    </template>
+    <!-- 9. Takahē -->
+    <template id="svg-takahe">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Endemic Takahē">
+            <ellipse cx="45" cy="60" rx="35" ry="30" fill="#204070"/>
+            <ellipse cx="70" cy="40" rx="15" ry="18" fill="#204070"/>
+            <path d="M80,30 Q95,45 80,55 Z" fill="#C03030"/>
+            <circle cx="75" cy="35" r="2.5" fill="#000"/>
+            <path d="M35,80 L35,95 M55,80 L55,95" stroke="#C03030" stroke-width="4"/>
+        </svg>
+    </template>
+    <!-- 10. Pīwakawaka -->
+    <template id="svg-piwakawaka">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Native Pīwakawaka fantail">
+            <path d="M40,55 C40,40 50,30 65,30 C75,30 80,40 75,55 C70,70 50,75 40,55 Z" fill="#8B5A2B"/>
+            <path d="M60,35 C70,35 75,45 70,55 Z" fill="#4A3020"/>
+            <ellipse cx="55" cy="50" rx="15" ry="10" fill="#E6DCC8"/>
+            <path d="M75,45 L85,42 L78,50 Z" fill="#333"/>
+            <circle cx="65" cy="40" r="3" fill="#000"/>
+            <circle cx="66" cy="39" r="1" fill="#fff"/>
+            <path d="M45,55 C20,40 10,60 15,80 C30,70 45,75 55,65 Z" fill="#A08060"/>
+            <path d="M15,80 C25,85 45,85 55,75" fill="none" stroke="#fff" stroke-width="2"/>
+            <path d="M50,70 L45,85 M55,70 L55,85" stroke="#333" stroke-width="2"/>
+        </svg>
+    </template>
+
+    <!-- Phase 6: Exact 320px 5-Control Top-Right Utility Bar (44 + 4×28 + 4×4 = 172px; Desktop sm:w-12 sm:h-12) -->
+    <div class="absolute top-2 sm:top-3 right-2 sm:right-4 z-[60] flex gap-1 sm:gap-2.5 pointer-events-auto items-center">
+        <button id="btn-educator" type="button" class="game-btn bg-teal-700 hover:bg-teal-600 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-xs sm:text-xl border-2 border-white shadow-md" title="Educator Notes &amp; Voice Settings" aria-label="Educator Notes">🎓</button>
+        <button id="btn-sfx" type="button" data-silent-click="true" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-xs sm:text-xl border-2 border-white shadow-md ring-2 ring-amber-300" title="Sound Effects: ON (Tap to mute)" aria-label="Toggle Sound Effects" aria-pressed="true">🛎️</button>
+        <button id="btn-music" type="button" data-silent-click="true" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-xs sm:text-xl border-2 border-white shadow-md" title="Ambient Music: OFF (Tap to play)" aria-label="Toggle Ambient Music" aria-pressed="false">🎵</button>
+        <button id="btn-speed" type="button" data-silent-click="true" class="game-btn bg-amber-600 hover:bg-amber-500 text-white rounded-full w-11 h-7 sm:w-auto sm:px-3.5 sm:h-12 flex items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-sm font-extrabold border-2 border-white shadow-md" title="Voice Speed: Normal 0.96x (Tap to cycle)">
+            <span id="speed-icon" class="text-xs sm:text-lg">🎙️</span>
+            <span id="speed-label" class="hidden sm:inline tracking-tight">Normal</span>
+            <span id="speed-short" class="sm:hidden font-black">1x</span>
+        </button>
+        <button id="btn-speech" type="button" data-silent-click="true" class="game-btn bg-sky-600 hover:bg-sky-500 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-xs sm:text-xl border-2 border-white shadow-md" title="Read Aloud (Tap again to stop)" aria-label="Read Aloud">🔊</button>
+    </div>
+
+    <!-- MAIN HUB SCREEN -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-12 sm:pt-16 pb-3 z-20 pointer-events-none">
+        <div class="bg-white/95 p-4 sm:p-6 rounded-3xl shadow-2xl border-4 border-emerald-300 mb-3 sm:mb-5 text-center max-w-4xl mx-3 sm:mx-4 z-10 shrink-0 mt-1 sm:mt-0 relative overflow-hidden pointer-events-auto">
+            <div class="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-emerald-600 via-teal-500 to-amber-500"></div>
+
+            <!-- Live Dual Mastery Badge + QA Unlock + Reset Progress Controls -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-2.5 pt-1">
+                <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 font-bold text-[11px] sm:text-xs uppercase tracking-wider px-3 py-1 rounded-full border border-emerald-300">
+                    <span>🌿</span> Ages 10–12 • NZC L3–4 • Core 50
+                </span>
+                <span id="hub-progress-badge" class="inline-flex items-center gap-1 bg-amber-100 text-amber-950 font-extrabold text-[11px] sm:text-xs px-3 py-1 rounded-full border border-amber-300">
+                    ⭐ 0/50 Concepts • 0/10 Chapters
+                </span>
+                <button id="btn-qa-unlock" type="button" class="game-btn inline-flex items-center gap-1 bg-teal-50 hover:bg-teal-100 text-teal-900 font-bold text-[11px] sm:text-xs px-3 py-1 rounded-full border-2 border-teal-300 shadow-sm" title="Educator &amp; QA Tool: Unlock all 10 chapters">
+                    🔓 QA Unlock All: OFF
+                </button>
+                <button id="btn-reset-hub" type="button" class="game-btn inline-flex items-center gap-1 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-800 font-bold text-[11px] sm:text-xs px-3 py-1 rounded-full border-2 border-slate-300 shadow-sm" title="Reset all chapter progress and QA mode">
+                    🔄 Reset Progress
+                </button>
+            </div>
+
+            <!-- Phase 1 & 2: Flagship Kākāpō Badge + Macron-Safe Gradient Heading (pt-1.5 pb-0.5) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+                <div id="hub-kakapo-badge" class="w-16 h-16 sm:w-24 sm:h-24 shrink-0 animate-float"></div>
+                <div class="text-center sm:text-left">
+                    <h1 class="text-xl sm:text-4xl lg:text-[2.45rem] text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-900 pt-1.5 pb-0.5 drop-shadow-sm serif-heading">Kākāpō's Advanced English Reading &amp; Writing Journey</h1>
+                    <p class="text-emerald-950/90 text-xs sm:text-lg font-semibold mt-1" id="hub-instruction">Kia ora, Junior Kaitiaki &amp; Young Author! Step into Aotearoa's storytelling studio to sharpen your craft, voice, and critical eye.</p>
+                </div>
+            </div>
+        </div>
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 relative z-10 w-full max-w-5xl px-3 sm:px-4 overflow-y-auto scroll-area flex-1 min-h-0 pb-36 sm:pb-16 pointer-events-auto"></div>
+    </div>
+
+    <!-- LEVEL PLAY SCREEN -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-14 sm:pt-20 pointer-events-none">
+
+        <!-- Phase 6: Top-Left Stack Strictly Capped at max-w-[40%] (≤128px at 320px -> ≥36px clearance) -->
+        <div class="absolute top-2 sm:top-3 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-2.5 pointer-events-auto max-w-[40%] sm:max-w-[48%]">
+            <button id="btn-back" type="button" class="game-btn bg-teal-700 hover:bg-teal-600 text-white rounded-full px-2.5 py-1 sm:px-5 sm:py-2 font-extrabold text-[11px] sm:text-lg border-2 border-white whitespace-nowrap shadow-md">⬅️ Atlas</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2 sm:px-3.5 py-0.5 sm:py-1.5 flex items-center gap-0.5 sm:gap-1 shadow-md border-2 border-emerald-300 min-h-[24px] sm:min-h-[40px]" aria-label="Chapter mastery stars"></div>
+        </div>
+
+        <!-- Scrollable Level Play Area -->
+        <div class="relative flex-1 min-h-0 flex flex-col items-center justify-start p-3 sm:p-7 overflow-y-auto scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-4xl mx-auto mt-5 sm:mt-2">
+                <!-- Phase 5: Keyboard-Accessible Prompt Box (tabindex="0", Enter/Space toggleSpeak) -->
+                <div id="instruction-box" tabindex="0" role="button" data-silent-click="true" aria-label="Read scenario prompt aloud" class="speech-bubble bg-white p-4 sm:p-7 rounded-3xl shadow-xl border-4 sm:border-8 border-emerald-300 text-center w-full mb-6 sm:mb-8 transition-all duration-200 z-20 cursor-pointer focus:outline-none focus:ring-4 focus:ring-amber-400" title="Tap or press Enter/Space to read scenario aloud">
+                    <div id="concept-badge" class="inline-block bg-emerald-100 text-emerald-900 font-bold text-[11px] sm:text-sm uppercase tracking-wider px-3 py-1 rounded-full border border-emerald-300 mb-2"></div>
+                    <p id="level-instruction" class="text-base sm:text-2xl lg:text-[1.7rem] text-slate-800 leading-snug serif-heading"></p>
+                </div>
+
+                <div id="level-character" class="mb-1.5 sm:mb-3 z-10 transform scale-90 sm:scale-105 origin-bottom filter drop-shadow-2xl"></div>
+                <div id="level-visual" class="bg-white/95 p-3.5 sm:p-5 rounded-full shadow-lg border-4 border-emerald-200 font-bold text-slate-800 text-center flex items-center justify-center min-w-[82px] min-h-[82px] sm:min-w-[106px] sm:min-h-[106px] mb-4 sm:mb-6 transition-transform duration-200 animate-pulse-glow"></div>
+            </div>
+
+            <!-- Phase 3: Unified Germane Feedback Banner (Field Clue on Wrong / Schema Takeaway + Self-Paced Advance on Correct) -->
+            <div id="feedback-banner" aria-live="polite" class="hidden w-full max-w-3xl mb-4 sm:mb-5 p-4 sm:p-5 rounded-3xl border-4 shadow-xl transition-all duration-200">
+                <div class="flex items-start justify-between gap-2.5">
+                    <div class="flex-1 min-w-0">
+                        <div id="feedback-title" class="text-sm sm:text-base font-extrabold uppercase tracking-wider mb-1"></div>
+                        <p id="feedback-text" class="text-sm sm:text-lg font-semibold leading-snug"></p>
+                    </div>
+                    <button id="btn-listen-feedback" type="button" data-silent-click="true" class="game-btn bg-white hover:bg-amber-50 text-slate-800 border-2 border-slate-300 rounded-2xl px-3 py-2 text-lg sm:text-xl shrink-0 shadow-sm" title="Listen to feedback (Tap again to stop)" aria-label="Listen to feedback">🔊</button>
+                </div>
+                <div id="next-brief-wrap" class="hidden mt-3.5 pt-3 border-t-2 border-emerald-200/80 flex flex-col sm:flex-row items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-bold text-emerald-800">Take a moment to reflect, then press <kbd class="px-1.5 py-0.5 bg-white border border-emerald-300 rounded text-xs">Enter</kbd> or tap below:</span>
+                    <button id="btn-next-brief" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-lg px-6 py-2.5 rounded-full border-2 border-white shadow-md whitespace-nowrap w-full sm:w-auto serif-heading">Next Investigation ➡️</button>
+                </div>
+            </div>
+
+            <!-- Pastel Option Cards Container -->
+            <div id="level-options" class="flex flex-col w-full max-w-3xl gap-3 sm:gap-4 shrink-0 px-0.5 sm:px-2"></div>
+
+            <!-- Phase 6: Explicit 45svh Bottom Scroll Cushion -->
+            <div class="w-full h-[45svh] shrink-0 pointer-events-none flex items-start justify-center pt-6">
+                <span class="text-emerald-800/65 text-xs sm:text-sm font-bold tracking-wide uppercase">🌿 Scroll smoothly to inspect and listen to all 3 options 🌿</span>
+            </div>
+        </div>
+
+        <div id="loading-overlay" class="absolute inset-0 bg-emerald-950/75 backdrop-blur-md z-[55] hidden flex-col items-center justify-center transition-opacity duration-200 opacity-0 pointer-events-none">
+            <div class="text-6xl animate-bounce mb-4">📖</div>
+            <h3 class="text-xl sm:text-3xl text-emerald-50 bg-emerald-900/90 px-7 sm:px-9 py-3.5 rounded-full shadow-2xl border-4 border-emerald-400 serif-heading">Opening Next Investigation...</h3>
+        </div>
+    </div>
+
+    <!-- CHAPTER COMPLETE MODAL -->
+    <div id="modal-success" role="dialog" aria-modal="true" aria-labelledby="success-title" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto">
+        <div class="bg-white p-7 sm:p-10 rounded-3xl shadow-2xl border-8 border-emerald-400 text-center max-w-md mx-4 transform transition-transform duration-200 scale-90" id="success-box">
+            <div class="text-7xl sm:text-8xl mb-4 animate-bounce">🪶</div>
+            <h2 class="text-2xl sm:text-4xl text-emerald-800 mb-3 serif-heading" id="success-title">Ka pai! Sharp Craft!</h2>
+            <p class="text-base sm:text-xl font-semibold text-slate-700 mb-7" id="success-msg">Chapter complete! Your author's toolkit is growing stronger.</p>
+            <button id="btn-next" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white text-lg sm:text-2xl py-3.5 px-8 rounded-full border-4 border-white w-full shadow-lg serif-heading">Return to Literary Atlas</button>
+        </div>
+    </div>
+
+    <!-- FINALE MODAL -->
+    <div id="modal-finale" role="dialog" aria-modal="true" aria-labelledby="finale-title" class="absolute inset-0 bg-slate-900/80 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto">
+        <div class="bg-white p-7 sm:p-10 rounded-3xl shadow-2xl border-8 border-teal-500 text-center max-w-lg mx-4 transform transition-transform duration-200 scale-90 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 pounamu-grid opacity-50 pointer-events-none"></div>
+            <div id="finale-kakapo" class="flex justify-center mb-3 relative z-10 animate-float"></div>
+            <h2 id="finale-title" class="text-3xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-amber-600 pt-1.5 pb-0.5 mb-3 relative z-10 serif-heading">Tino Pai Rawa Atu!</h2>
+            <p class="text-base sm:text-xl font-semibold text-slate-700 mb-7 relative z-10">You have mastered all 50 concepts in Kākāpō's Advanced English Reading &amp; Writing Journey. You are ready to read critically, craft boldly, and lead with your voice across Aotearoa!</p>
+            <button id="btn-restart" type="button" class="game-btn bg-teal-700 hover:bg-teal-600 text-white text-lg sm:text-2xl py-3.5 px-8 rounded-full border-4 border-white w-full shadow-xl relative z-10 serif-heading">Reset Progress &amp; Play Again</button>
+        </div>
+    </div>
+
+    <!-- PHASE 5: EDUCATOR NOTES, SWELLER CLT CITATIONS & VOICE CALIBRATION MODAL -->
+    <div id="modal-educator" role="dialog" aria-modal="true" aria-labelledby="educator-title" class="absolute inset-0 bg-slate-900/65 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto">
+        <div class="bg-white p-5 sm:p-8 rounded-3xl shadow-2xl border-8 border-emerald-500 max-w-3xl mx-3 sm:mx-4 transform transition-transform duration-200 scale-90 max-h-[90vh] overflow-y-auto scroll-area" id="educator-box">
+            <h2 id="educator-title" class="text-xl sm:text-3xl text-emerald-900 mb-4 text-center serif-heading">Educator Notes: Sweller CLT &amp; Advanced Literacy (Ages 10–12)</h2>
+
+            <!-- Single-Voice Audio Calibration Box with Live #active-voice-badge -->
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 sm:p-5 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="text-base sm:text-xl text-emerald-900 serif-heading">🎙️ Narrator Voice &amp; Respectful Audio Engine</h3>
+                    <span id="active-voice-badge" class="inline-flex items-center gap-1 bg-white text-emerald-900 font-bold text-xs px-3 py-1 rounded-full border border-emerald-300 shadow-sm">Detecting voice...</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 mb-3 leading-relaxed">
+                    Runs a <strong>single continuous English voice</strong> (ranked <code>en-NZ</code> → <code>en-AU</code> → <code>en-GB</code> → <code>en-US</code>, preferring natural female voices) with zero mid-sentence voice switching. Authentic Te Reo Māori kupu with verified macrons remain visible on screen while spoken audio translates terms smoothly—preserving accent-tuned pronunciation for <strong>Kākāpō</strong> (<code>Kaarkaarpaw</code> for non-rhotic NZ/AU/GB vs. <code>Kaahkaahpoh</code> for US).
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                    <label for="voice-select" class="sr-only">Choose Narrator Voice</label>
+                    <select id="voice-select" class="flex-1 bg-white border-2 border-emerald-400 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                    <button id="btn-test-voice" type="button" data-silent-click="true" class="game-btn bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-white shadow-md whitespace-nowrap">🔊 Test Read-Aloud</button>
+                </div>
+            </div>
+
+            <div class="text-slate-800 space-y-3.5 mb-5 text-xs sm:text-base leading-relaxed">
+                <p><strong>Kākāpō's Advanced English Reading &amp; Writing Journey (Core 50)</strong> scales upper-primary and intermediate literacy (NZ Curriculum Levels 3–4, Years 6–8) by uniting <strong>Experiential Scenario Inquiry</strong> with <strong>Cognitive Load Theory (CLT)</strong>:</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Managing Intrinsic Load (Element Interactivity):</strong> All 50 scenario prompts sit strictly within 20–28 words and advance cleanly from foundational narrative parts (<em>Seed</em>, Ch. 1–2) → wordcraft, purpose &amp; structure (<em>Sprout</em>, Ch. 3–6) → tension, figurative craft, journalism &amp; debate (<em>Stem</em>, Ch. 7–9) → authorial agency &amp; authentic voice (<em>Bloom</em>, Ch. 10).</li>
+                    <li><strong>Optimising Germane Load (Self-Paced Reflection):</strong> Every option triad is psychometric-balanced to &le; 15% character spread with Fisher-Yates shuffling. Wrong choices reveal a diagnostic <em>Field Clue</em> without penalty; correct choices display an explanatory <em>Schema Takeaway</em> and let the learner advance at their own pace via <code>Next Investigation</code> or <code>Enter</code>.</li>
+                    <li><strong>Macron-Safe Typography &amp; Mobile Ergonomics:</strong> Locked to <code>Lora</code> native bold <code>700</code> (<code>font-synthesis: none</code>) + <code>Inter</code> with <code>pt-1.5 pb-0.5</code> gradient clearance, decoupled SFX &amp; Ambient Music, and unobstructed vertical smartphone scrolling with an explicit <code>45svh</code> bottom cushion.</li>
+                </ul>
+
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 mt-3">
+                    <h3 class="text-sm sm:text-base text-emerald-900 mb-2 serif-heading">📚 Peer-Reviewed CLT Academic References</h3>
+                    <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                        <li>Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive Architecture and Instructional Design: 20 Years Later. <em>Educational Psychology Review</em>, 31(2), 261–292. <a href="https://doi.org/10.1007/s10648-019-09465-5" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold">https://doi.org/10.1007/s10648-019-09465-5</a></li>
+                        <li>Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (1998). Cognitive Architecture and Instructional Design. <em>Educational Psychology Review</em>, 10(3), 251–296. <a href="https://doi.org/10.1023/A:1022193728205" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold">https://doi.org/10.1023/A:1022193728205</a></li>
+                        <li>Sweller, J. (1988). Cognitive Load During Problem Solving: Effects on Learning. <em>Cognitive Science</em>, 12(2), 257–285. <a href="https://doi.org/10.1207/s15516709cog1202_4" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold">https://doi.org/10.1207/s15516709cog1202_4</a></li>
+                    </ol>
+                </div>
+            </div>
+
+            <button id="btn-close-educator" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white text-lg sm:text-xl py-3 px-8 rounded-full border-4 border-white w-full text-center shadow-lg serif-heading">Back to the Journey</button>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. GLOBAL GAME STATE & SAFE TIMER HYGIENE (Phase 7)
+           ===================================================================== */
+        const GameState = {
+            unlockedLevel: 1,
+            savedProgressLevel: 1,
+            qaUnlockedAll: false,
+            completedLevels: new Set(),
+            masteredConcepts: new Set(),
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            hasMasteredCurrentQuestion: false,
+            hasAdvancedCurrentQuestion: false,
+            isTransitioning: false,
+            lastFeedbackSpokenText: ''
+        };
+
+        const pendingTimers = new Set();
+
+        function scheduleSafeTimer(callback, delayMs) {
+            const id = setTimeout(() => {
+                pendingTimers.delete(id);
+                callback();
+            }, delayMs);
+            pendingTimers.add(id);
+            return id;
+        }
+
+        function clearPendingTimers() {
+            pendingTimers.forEach(id => clearTimeout(id));
+            pendingTimers.clear();
+        }
+
+        function hideLoadingOverlayImmediate() {
+            const loader = document.getElementById('loading-overlay');
+            if (!loader) return;
+            loader.classList.add('opacity-0', 'hidden');
+            loader.classList.remove('flex', 'pointer-events-auto');
+            loader.classList.add('pointer-events-none');
+        }
+
+        /* =====================================================================
+           2. AGE-CALIBRATED SPEECH PACING (Ages 10–12: 0.96x / 0.84x / 1.08x)
+           ===================================================================== */
+        const SpeechPacing = {
+            modes: [
+                { rate: 0.96, pauseMs: 250, label: 'Normal', short: '1x',    icon: '🎙️', title: 'Voice Speed: Normal 0.96x (Ages 10–12 Default)' },
+                { rate: 0.84, pauseMs: 350, label: 'Steady', short: '0.8x',  icon: '🐢', title: 'Voice Speed: Steady 0.84x' },
+                { rate: 1.08, pauseMs: 175, label: 'Brisk',  short: '1.1x',  icon: '🐇', title: 'Voice Speed: Brisk 1.08x' }
+            ],
+            currentIndex: 0,
+            get current() { return this.modes[this.currentIndex]; },
+            cycle() {
+                this.currentIndex = (this.currentIndex + 1) % this.modes.length;
+                return this.current;
+            }
+        };
+
+        /* =====================================================================
+           3. DECOUPLED & ISOLATED TONE.JS AUDIO MANAGER (Phases 0 & 3)
+           - SFX (#btn-sfx) and Ambient Music (#btn-music) operate independently
+           - Full try/catch isolation around every Tone.js call
+           ===================================================================== */
+        const SoundManager = {
+            isSfxEnabled: true,
+            isMusicPlaying: false,
+            initialized: false,
+            bgMusic: null,
+            bgParts: [],
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            async ensureInit() {
+                try {
+                    if (typeof Tone === 'undefined') return false;
+                    if (Tone.context && Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    if (this.initialized) return true;
+
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.08, sustain: 0, release: 0.09 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -13;
+
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.04, decay: 0.26, sustain: 0.16, release: 0.85 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -10;
+
+                    this.errorSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.05,
+                        octaves: 2,
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.26, sustain: 0, release: 0.18 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -9;
+
+                    this.bgMusic = new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.2, decay: 0.3, sustain: 0.2, release: 1 }
+                    }).toDestination();
+                    this.bgMusic.volume.value = -26;
+
+                    const melodies = [
+                        [{ time: '0:0:0', note: 'C4', dur: '4n' }, { time: '0:1:0', note: 'E4', dur: '4n' }, { time: '0:2:0', note: 'G4', dur: '2n' }],
+                        [{ time: '0:0:0', note: 'D4', dur: '4n' }, { time: '0:1:0', note: 'G4', dur: '4n' }, { time: '0:2:0', note: 'B4', dur: '2n' }]
+                    ];
+
+                    this.bgParts = melodies.map(mel => {
+                        const part = new Tone.Part((time, value) => {
+                            try {
+                                this.bgMusic.triggerAttackRelease(value.note, value.dur, time);
+                            } catch (_) {}
+                        }, mel);
+                        part.loop = true;
+                        part.loopEnd = '1m';
+                        return part;
+                    });
+
+                    Tone.Transport.loop = true;
+                    Tone.Transport.loopEnd = '8m';
+                    this.bgParts[0].start('0m').stop('4m');
+                    this.bgParts[1].start('4m').stop('8m');
+                    Tone.Transport.bpm.value = 90;
+                    this.initialized = true;
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            },
+
+            async playClick() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ready = await this.ensureInit();
+                    if (ready && this.uiSynth) {
+                        this.uiSynth.triggerAttackRelease('A5', '32n');
+                    }
+                } catch (_) {}
+            },
+
+            async playSuccess() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ready = await this.ensureInit();
+                    if (ready && this.fxSynth) {
+                        const now = Tone.now();
+                        this.fxSynth.triggerAttackRelease(['C4', 'E4', 'G4', 'C5'], '8n', now);
+                    }
+                } catch (_) {}
+            },
+
+            async playError() {
+                if (!this.isSfxEnabled) return;
+                try {
+                    const ready = await this.ensureInit();
+                    if (ready && this.errorSynth) {
+                        this.errorSynth.triggerAttackRelease('C2', '8n');
+                    }
+                } catch (_) {}
+            },
+
+            toggleSfx() {
+                try {
+                    this.isSfxEnabled = !this.isSfxEnabled;
+                    const btn = document.getElementById('btn-sfx');
+                    if (!btn) return;
+                    btn.setAttribute('aria-pressed', String(this.isSfxEnabled));
+                    if (this.isSfxEnabled) {
+                        btn.textContent = '🛎️';
+                        btn.title = 'Sound Effects: ON (Tap to mute)';
+                        btn.classList.remove('bg-slate-500', 'hover:bg-slate-400');
+                        btn.classList.add('bg-emerald-700', 'hover:bg-emerald-600', 'ring-2', 'ring-amber-300');
+                        this.playClick();
+                    } else {
+                        btn.textContent = '🔇';
+                        btn.title = 'Sound Effects: OFF (Tap to enable)';
+                        btn.classList.remove('bg-emerald-700', 'hover:bg-emerald-600', 'ring-2', 'ring-amber-300');
+                        btn.classList.add('bg-slate-500', 'hover:bg-slate-400');
+                    }
+                } catch (_) {}
+            },
+
+            async toggleMusic() {
+                try {
+                    const ready = await this.ensureInit();
+                    if (!ready) return;
+                    const btn = document.getElementById('btn-music');
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        this.isMusicPlaying = false;
+                        if (btn) {
+                            btn.setAttribute('aria-pressed', 'false');
+                            btn.title = 'Ambient Music: OFF (Tap to play)';
+                            btn.classList.remove('bg-emerald-800', 'ring-2', 'ring-amber-300');
+                            btn.classList.add('bg-emerald-600');
+                        }
+                    } else {
+                        Tone.Transport.start();
+                        this.isMusicPlaying = true;
+                        if (btn) {
+                            btn.setAttribute('aria-pressed', 'true');
+                            btn.title = 'Ambient Music: ON (Tap to pause)';
+                            btn.classList.remove('bg-emerald-600');
+                            btn.classList.add('bg-emerald-800', 'ring-2', 'ring-amber-300');
+                        }
+                    }
+                } catch (_) {}
+            }
+        };
+
+        /* =====================================================================
+           4. UNIFIED SINGLE-VOICE SPEECH ENGINE (Phases 2 & 3)
+           - Unicode lookaround boundary matching (?<![\p{L}\p{N}]) with giu flag
+           - Longest-key-first Te Reo Māori English map + Flagship Kākāpō tuning
+           - Hardened u-consonant, silent-h, plural-noun & article cleanup guards
+           - Literacy & curriculum prosody expansions + unified toggleSpeak()
+           ===================================================================== */
+        const SpeechEngine = {
+            currentVoice: null,
+            userSelectedVoiceURI: null,
+            activeUtterance: null,
+            activeTargetEl: null,
+            activeText: '',
+            isSpeaking: false,
+            speechTimeout: null,
+            speechFallbackTimer: null,
+            currentSession: 0,
+
+            isNonRhoticVoice(voice) {
+                if (!voice || !voice.lang) return true;
+                const norm = voice.lang.replace('_', '-').toLowerCase();
+                return norm.startsWith('en-nz') || norm.startsWith('en-au') || norm.startsWith('en-gb') || norm.startsWith('en-za');
+            },
+
+            scoreVoice(voice) {
+                const lang = (voice.lang || '').replace('_', '-').toLowerCase();
+                if (!lang.startsWith('en')) return -100;
+                let score = 0;
+                if (lang.startsWith('en-nz')) score += 400;
+                else if (lang.startsWith('en-au')) score += 300;
+                else if (lang.startsWith('en-gb')) score += 200;
+                else if (lang.startsWith('en-us')) score += 100;
+                else score += 50;
+
+                const name = (voice.name || '').toLowerCase();
+                const preferredFemale = ['molly', 'aria', 'natasha', 'sonia', 'libby', 'karen', 'catherine', 'hazel', 'samantha', 'victoria', 'moira', 'tessa', 'google uk english female', 'jenny'];
+                const knownMale = ['mitchell', 'william', 'ryan', 'george', 'daniel', 'gordon', 'david', 'mark', 'guy', 'james', 'google uk english male', 'alex', 'fred'];
+
+                if (preferredFemale.some(n => name.includes(n))) score += 80;
+                if (name.includes('natural') || name.includes('neural') || name.includes('online')) score += 25;
+                if (knownMale.some(n => name.includes(n))) score -= 90;
+                return score;
+            },
+
+            updateActiveVoiceBadge() {
+                const badge = document.getElementById('active-voice-badge');
+                if (!badge) return;
+                if (!this.currentVoice) {
+                    badge.textContent = 'Default Browser Voice • Kaarkaarpaw';
+                    return;
+                }
+                const tuning = this.isNonRhoticVoice(this.currentVoice) ? 'Kaarkaarpaw' : 'Kaahkaahpoh';
+                badge.textContent = `${this.currentVoice.name} (${this.currentVoice.lang}) • ${tuning}`;
+            },
+
+            populateVoiceSelector(voices) {
+                const select = document.getElementById('voice-select');
+                if (!select) return;
+                const englishVoices = voices
+                    .filter(v => (v.lang || '').toLowerCase().startsWith('en'))
+                    .sort((a, b) => this.scoreVoice(b) - this.scoreVoice(a));
+
+                select.textContent = '';
+                if (!englishVoices.length) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'Default Browser English Voice';
+                    select.appendChild(opt);
+                    this.updateActiveVoiceBadge();
+                    return;
+                }
+
+                englishVoices.forEach(v => {
+                    const opt = document.createElement('option');
+                    opt.value = v.voiceURI;
+                    opt.textContent = `${v.name} (${v.lang})`;
+                    if (this.currentVoice && v.voiceURI === this.currentVoice.voiceURI) {
+                        opt.selected = true;
+                    }
+                    select.appendChild(opt);
+                });
+                this.updateActiveVoiceBadge();
+            },
+
+            loadVoices() {
+                if (!('speechSynthesis' in window)) return;
+                try {
+                    const voices = window.speechSynthesis.getVoices();
+                    if (!voices.length) {
+                        this.updateActiveVoiceBadge();
+                        return;
+                    }
+                    if (this.userSelectedVoiceURI) {
+                        const matched = voices.find(v => v.voiceURI === this.userSelectedVoiceURI);
+                        if (matched) {
+                            this.currentVoice = matched;
+                            this.populateVoiceSelector(voices);
+                            return;
+                        }
+                    }
+                    const ranked = voices
+                        .filter(v => (v.lang || '').toLowerCase().startsWith('en'))
+                        .sort((a, b) => this.scoreVoice(b) - this.scoreVoice(a));
+                    this.currentVoice = ranked[0] || voices[0] || null;
+                    this.populateVoiceSelector(voices);
+                } catch (_) {}
+            },
+
+            sanitizeForSpeech(text) {
+                if (!text) return '';
+                let safeText = String(text);
+
+                // 1. Flagship Exception: Accent-aware pronunciation for Kākāpō
+                const kakapoSpoken = this.isNonRhoticVoice(this.currentVoice) ? 'Kaarkaarpaw' : 'Kaahkaahpoh';
+                safeText = safeText.replace(/(?<![\p{L}\p{N}])(Kākāpō|Kakapo)(?![\p{L}\p{N}])/giu, kakapoSpoken);
+
+                // 2. Literacy & Curriculum Prosody Expansions (Phase 3)
+                safeText = safeText.replace(/\bNZC\s*(?:Levels?|L)\s*3\s*[–-]\s*4\b/gi, 'New Zealand Curriculum Levels 3 to 4');
+                safeText = safeText.replace(/\bNZC\b/g, 'New Zealand Curriculum');
+                safeText = safeText.replace(/\bCLT\b/g, 'Cognitive Load Theory');
+                safeText = safeText.replace(/\bDOC\b/g, 'Department of Conservation');
+                safeText = safeText.replace(/\bPOV\b/g, 'point of view');
+                safeText = safeText.replace(/\bQ&A\b/gi, 'question and answer');
+                safeText = safeText.replace(/\b(BOOM|CRASH|FIZZ|KAPOW)\b/g, m => m.toLowerCase());
+                safeText = safeText.replace(/×/g, ' times ');
+                safeText = safeText.replace(/%/g, ' percent');
+                safeText = safeText.replace(/≤/g, 'less than or equal to');
+                safeText = safeText.replace(/~/g, 'about ');
+
+                // 3. Longest-Key-First Te Reo Māori English Map (48 rules + Kākāpō = 49 total, Unicode \p{L}\p{N} lookarounds)
+                const englishSpokenMap = [
+                    ['Aotearoa New Zealand', 'New Zealand'],
+                    ['Te Tiriti o Waitangi', 'the Treaty of Waitangi'],
+                    ['Tino Pai Rawa Atu', 'Outstanding work'],
+                    ['native kōwhai trees', 'golden native kowhai trees'],
+                    ['talking wētā characters', 'talking bush insect characters'],
+                    ['mānuka twigs', 'native tea-tree twigs'],
+                    ['Junior Kaitiaki', 'Junior Guardian'],
+                    ['several whānau', 'several families'],
+                    ['local whānau', 'local families'],
+                    ['every whānau', 'every family'],
+                    ['family taonga', 'family heirloom'],
+                    ['native wētā', 'native bush insects'],
+                    ['Te Reo Māori', 'the Maori language'],
+                    ['tangata whenua', 'the indigenous people of the land'],
+                    ['kapa haka rōpū', 'Maori performing arts group'],
+                    ['mana whenua', 'local indigenous land guardians'],
+                    ['mahinga kai', 'traditional food-gathering'],
+                    ['kaitiakitanga', 'environmental guardianship'],
+                    ['whanaungatanga', 'strong community connection'],
+                    ['manaakitanga', 'warm hospitality'],
+                    ['kotahitanga', 'unity and collective purpose'],
+                    ['mātauranga', 'traditional knowledge'],
+                    ['Papatūānuku', 'Earth Mother'],
+                    ['Pīwakawaka', 'fantail'],
+                    ['wāhi tapu', 'sacred places'],
+                    ['Te Tiriti', 'the Treaty'],
+                    ['Aotearoa', 'New Zealand'],
+                    ['Kaikōura', 'Kaikoura'],
+                    ['kaumātua', 'respected elders'],
+                    ['Kaitiaki', 'Guardian'],
+                    ['Matariki', 'the Maori New Year'],
+                    ['Tamariki', 'children'],
+                    ['Tino pai', 'Very well done'],
+                    ['Kia ora', 'Hello'],
+                    ['Ka pai', 'Well done'],
+                    ['pūrākau', 'traditional stories'],
+                    ['pounamu', 'greenstone'],
+                    ['pōwhiri', 'traditional welcome'],
+                    ['tikanga', 'cultural protocols'],
+                    ['whānau', 'families'],
+                    ['kōrero', 'discussion'],
+                    ['taonga', 'treasured heirloom'],
+                    ['Kekeno', 'New Zealand fur seal'],
+                    ['Takahē', 'native alpine rail'],
+                    ['Kererū', 'native wood pigeon'],
+                    ['Tōtara', 'native totara tree'],
+                    ['Kōwhai', 'golden native tree'],
+                    ['Mānuka', 'native tea tree'],
+                    ['Taupō', 'Taupo'],
+                    ['marae', 'Maori meeting ground'],
+                    ['Māori', 'Maori'],
+                    ['kura', 'school'],
+                    ['hapū', 'sub-tribes'],
+                    ['rōpū', 'group'],
+                    ['wētā', 'bush insect'],
+                    ['mana', 'dignity and pride'],
+                    ['Whio', 'blue duck'],
+                    ['Ruru', 'morepork owl'],
+                    ['Tūī', 'parson bird'],
+                    ['iwi', 'tribes'],
+                    ['Kea', 'alpine parrot'],
+                    ['kai', 'food'],
+                    ['hui', 'gathering']
+                ];
+
+                for (const [key, value] of englishSpokenMap) {
+                    const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    safeText = safeText.replace(
+                        new RegExp(`(?<![\\p{L}\\p{N}])(${escapedKey})(?![\\p{L}\\p{N}])`, 'giu'),
+                        value
+                    );
+                }
+
+                // 4. Punctuation & decorative quote smoothing (preserving contractions)
+                safeText = safeText.replace(/\s*[—–]\s*/g, ', ');
+                safeText = safeText.replace(/(^|[^\p{L}])'([^']+)'(?=[^\p{L}]|$)/gu, '$1$2');
+
+                // 5. Hardened A/An, Silent-H, U-Consonant, Plural-Noun & Duplicate-Word Guards (Phase 2)
+                safeText = safeText.replace(/\ba\s+(respected elders|tribes|sub-tribes|treasures|families|local indigenous land guardians|cultural protocols|traditional stories|native bush insects)\b/gi, 'the $1');
+                safeText = safeText.replace(/\ba\s+(?=(?:hour|honest|heir|honour|honor)\b)/g, 'an ');
+                safeText = safeText.replace(/\bA\s+(?=(?:hour|honest|heir|honour|honor)\b)/g, 'An ');
+                safeText = safeText.replace(/\ba\s+(?=[aeiouAEIOU](?!(?:ni|se|su|ne\b|nce\b|u|tensil|tility|kulele|u-)))/g, 'an ');
+                safeText = safeText.replace(/\bA\s+(?=[aeiouAEIOU](?!(?:ni|se|su|ne\b|nce\b|u|tensil|tility|kulele|u-)))/g, 'An ');
+                safeText = safeText.replace(/\ban\s+(?=(?:uni|use|usu|one\b|once\b|eu|utensil|utility|ukulele|u-))/gi, 'a ');
+                safeText = safeText.replace(/\ban\s+(?=[bcdfgjklmnpqrstvwxyzBCDFGJKLMNPQRSTVWXYZ])(?!(?:hour|honest|heir|honour|honor)\b)/g, 'a ');
+                safeText = safeText.replace(/\bAn\s+(?=[bcdfgjklmnpqrstvwxyzBCDFGJKLMNPQRSTVWXYZ])(?!(?:hour|honest|heir|honour|honor)\b)/g, 'A ');
+                safeText = safeText.replace(/\bthe\s+the\b/gi, 'the');
+
+                return safeText.replace(/\s{2,}/g, ' ').trim();
+            },
+
+            clearAllHighlights() {
+                document.querySelectorAll('.tts-active').forEach(el => el.classList.remove('tts-active'));
+            },
+
+            stop() {
+                this.currentSession++;
+                this.isSpeaking = false;
+                this.activeTargetEl = null;
+                this.activeText = '';
+                if (this.speechTimeout) {
+                    clearTimeout(this.speechTimeout);
+                    this.speechTimeout = null;
+                }
+                if (this.speechFallbackTimer) {
+                    clearTimeout(this.speechFallbackTimer);
+                    this.speechFallbackTimer = null;
+                }
+                try {
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                    }
+                } catch (_) {}
+                this.clearAllHighlights();
+                this.activeUtterance = null;
+            },
+
+            toggleSpeak(text, highlightTarget = null) {
+                const target = highlightTarget || (GameState.currentScreen === 'level' ? document.getElementById('instruction-box') : null);
+                if (this.isSpeaking && this.activeTargetEl === target && this.activeText === text) {
+                    this.stop();
+                    return;
+                }
+                this.speak(text, null, target);
+            },
+
+            speak(text, onEndCallback = null, highlightTarget = null) {
+                if (!('speechSynthesis' in window)) {
+                    if (typeof onEndCallback === 'function') scheduleSafeTimer(onEndCallback, 900);
+                    return;
+                }
+
+                this.stop();
+                const sessionId = this.currentSession;
+                const targetEl = highlightTarget || (GameState.currentScreen === 'level' ? document.getElementById('instruction-box') : null);
+                this.isSpeaking = true;
+                this.activeTargetEl = targetEl;
+                this.activeText = text;
+
+                this.speechTimeout = setTimeout(() => {
+                    if (sessionId !== this.currentSession) return;
+                    if (!this.currentVoice) this.loadVoices();
+
+                    try {
+                        if (window.speechSynthesis.paused) {
+                            window.speechSynthesis.resume();
+                        }
+                    } catch (_) {}
+
+                    const cleanText = this.sanitizeForSpeech(text);
+                    const rawChunks = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+                    const chunks = rawChunks.map(c => c.trim()).filter(Boolean);
+                    const pacing = SpeechPacing.current;
+                    let callbackFired = false;
+
+                    const finishAll = () => {
+                        if (sessionId !== this.currentSession) return;
+                        if (this.speechFallbackTimer) {
+                            clearTimeout(this.speechFallbackTimer);
+                            this.speechFallbackTimer = null;
+                        }
+                        this.isSpeaking = false;
+                        this.activeTargetEl = null;
+                        this.activeText = '';
+                        this.clearAllHighlights();
+                        this.activeUtterance = null;
+                        if (!callbackFired && typeof onEndCallback === 'function') {
+                            callbackFired = true;
+                            onEndCallback();
+                        }
+                    };
+
+                    const wordCount = cleanText.split(/\s+/).filter(Boolean).length;
+                    const msPerWord = Math.round(500 / pacing.rate);
+                    const totalPauseMs = Math.max(0, chunks.length - 1) * pacing.pauseMs;
+                    const estimatedDurationMs = Math.max(2600, wordCount * msPerWord + totalPauseMs + 1400);
+                    this.speechFallbackTimer = setTimeout(finishAll, estimatedDurationMs);
+
+                    let chunkIndex = 0;
+                    const speakNextChunk = () => {
+                        if (sessionId !== this.currentSession) return;
+                        if (chunkIndex >= chunks.length) {
+                            finishAll();
+                            return;
+                        }
+                        try {
+                            const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+                            this.activeUtterance = utterance;
+                            if (this.currentVoice) utterance.voice = this.currentVoice;
+                            utterance.rate = pacing.rate;
+                            utterance.pitch = 1.02;
+
+                            if (targetEl && chunkIndex === 0) {
+                                utterance.onstart = () => {
+                                    if (sessionId === this.currentSession) targetEl.classList.add('tts-active');
+                                };
+                            }
+
+                            utterance.onend = () => {
+                                if (sessionId !== this.currentSession) return;
+                                chunkIndex++;
+                                if (chunkIndex < chunks.length) {
+                                    this.speechTimeout = setTimeout(speakNextChunk, pacing.pauseMs);
+                                } else {
+                                    finishAll();
+                                }
+                            };
+
+                            utterance.onerror = () => {
+                                if (sessionId !== this.currentSession) return;
+                                finishAll();
+                            };
+
+                            window.speechSynthesis.speak(utterance);
+                        } catch (_) {
+                            finishAll();
+                        }
+                    };
+
+                    speakNextChunk();
+                }, 45);
+            }
+        };
+
+        try {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = () => SpeechEngine.loadVoices();
+                SpeechEngine.loadVoices();
+            }
+        } catch (_) {}
+
+        /* =====================================================================
+           5. CORE 50 DATASET — AGES 10–12 (NZC L3–4, SWELLER CLT)
+           Phase 4 Verified:
+           - Sequential conceptId: 1..50 across 10 chapters × 5 investigations
+           - All 50 prompts sit strictly within 20–28 words (inside 18–32)
+           - All 50 option triads strictly rebalanced to ≤ 12% character spread
+           - Exact-string correctAnswer + bespoke Field Clue (hint) + Schema Takeaway
+           ===================================================================== */
+        const levelsData = [
+            {
+                id: 1,
+                title: "1. Seed: Narrative Foundations",
+                icon: "🌱",
+                subject: "Premise, Protagonist, Setting & Plot",
+                characterId: "svg-kakapo",
+                questions: [
+                    {
+                        conceptId: 1,
+                        concept: "Concept 1 • The Idea Spark (Premise)",
+                        instruction: "While walking beside a misty Wellington stream, you spot an antique brass compass wedged between roots. Which step turns that observation into a compelling story premise?",
+                        visualHTML: "🧭",
+                        options: [
+                            "Ask a curious 'what if' question linking the compass to an urgent quest a hero must solve",
+                            "Write two full pages detailing the compass weight, metal colour, and surface scratches first",
+                            "List every real stream across Wellington so your opening reads like a factual geography atlas"
+                        ],
+                        correctAnswer: "Ask a curious 'what if' question linking the compass to an urgent quest a hero must solve",
+                        hint: "Think about what gives a narrative forward momentum—does static physical detail spark a journey, or does a 'what if' question create stakes?",
+                        successMsg: "Ka pai! A compelling premise sparks from a curious 'what if' question that immediately creates stakes for your protagonist."
+                    },
+                    {
+                        conceptId: 2,
+                        concept: "Concept 2 • The Protagonist (Character)",
+                        instruction: "You are designing the protagonist for a bush-survival adventure set in Fiordland. Which character detail makes upper-primary readers invest emotionally in your hero from chapter one?",
+                        visualHTML: "🎒",
+                        options: [
+                            "Giving your hero a meaningful goal paired with a realistic flaw they must work to overcome",
+                            "Making your hero fearless, unbeatable, and instantly skilled at every outdoor trial they meet",
+                            "Listing your hero's jacket colour, boot brand, and exact height before any real action starts"
+                        ],
+                        correctAnswer: "Giving your hero a meaningful goal paired with a realistic flaw they must work to overcome",
+                        hint: "Ask yourself why readers cheer for a character—if a hero never struggles or doubts, is there real tension in whether they succeed?",
+                        successMsg: "Spot on! Clear motivation paired with a relatable flaw makes a protagonist believable and gives them room to grow."
+                    },
+                    {
+                        conceptId: 3,
+                        concept: "Concept 3 • The Setting (Time, Place & Mood)",
+                        instruction: "Your mystery unfolds inside a creaking coastal lighthouse during a fierce autumn southerly storm. Beyond naming the location, what deeper job should this setting perform?",
+                        visualHTML: "🗼",
+                        options: [
+                            "Shape the tense atmosphere and naturally limit what characters can hear, see, or escape",
+                            "Stay purely decorative in the background so it never interferes with any character plans",
+                            "Pause the storyline for three paragraphs explaining how coastal lighthouses generate power"
+                        ],
+                        correctAnswer: "Shape the tense atmosphere and naturally limit what characters can hear, see, or escape",
+                        hint: "Consider how howling wind, sea spray, or slippery stairs can actively restrict characters' options and intensify the mood.",
+                        successMsg: "Ka pai! An active setting builds vivid atmosphere and creates natural obstacles that shape character decisions."
+                    },
+                    {
+                        conceptId: 4,
+                        concept: "Concept 4 • Central Conflict (The Problem)",
+                        instruction: "Halfway through drafting your school sports drama, a peer editor notices the storyline feels flat. Which revision introduces genuine central conflict into the middle chapters?",
+                        visualHTML: "⚡",
+                        options: [
+                            "Place a stubborn obstacle in the hero's path that forces hard choices with real consequences",
+                            "Add three cheerful side characters who trade hallway jokes between afternoon training sessions",
+                            "Expand the middle with extra dialogue describing what everyone packed for lunch before kick-off"
+                        ],
+                        correctAnswer: "Place a stubborn obstacle in the hero's path that forces hard choices with real consequences",
+                        hint: "Conflict is the engine of narrative tension. Which option forces your protagonist to make a difficult choice where something meaningful is at stake?",
+                        successMsg: "Exactly! Meaningful conflict tests your hero's priorities and keeps readers eager to discover how they respond."
+                    },
+                    {
+                        conceptId: 5,
+                        concept: "Concept 5 • Earned Resolution (The Solution)",
+                        instruction: "Your protagonist is trapped by an incoming tide inside a rocky sea cave near Kaikōura. Which ending delivers the most earned resolution for thoughtful readers?",
+                        visualHTML: "🌊",
+                        options: [
+                            "She escapes by applying a tide-chart clue and teamwork skill introduced earlier in the tale",
+                            "A passing helicopter spots her out of nowhere even though nobody knew she had gone missing",
+                            "She wakes up suddenly in her bedroom and discovers the entire coastal rescue was just a dream"
+                        ],
+                        correctAnswer: "She escapes by applying a tide-chart clue and teamwork skill introduced earlier in the tale",
+                        hint: "Readers feel cheated when an unplanned miracle solves everything at the last moment. Look for the ending earned through earlier setup.",
+                        successMsg: "Tino pai! Earned resolutions pay off earlier clues and show the protagonist overcoming the crisis through their own growth."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "2. Seed: Story Architecture",
+                icon: "📖",
+                subject: "Orientation, Rising Action, Title & Blurb",
+                characterId: "svg-kekeno",
+                questions: [
+                    {
+                        conceptId: 6,
+                        concept: "Concept 6 • The Orientation (Beginning)",
+                        instruction: "You are crafting the opening page of an Aotearoa time-travel novel for your class anthology. What is the central purpose of a well-paced orientation?",
+                        visualHTML: "🚪",
+                        options: [
+                            "Anchor who the hero is, where they live, and what normal life looks like before change hits",
+                            "Explain every twist in the entire plot up front so readers never feel surprised while reading",
+                            "Begin five years before the adventure starts and log every ordinary weekday up to chapter two"
+                        ],
+                        correctAnswer: "Anchor who the hero is, where they live, and what normal life looks like before change hits",
+                        hint: "Think about what readers need on page one so the inciting disruption truly lands—neither drowning in backstory nor spoiling future twists.",
+                        successMsg: "Ka pai! A crisp orientation anchors character, place, and everyday stakes quickly so the disruption hits harder."
+                    },
+                    {
+                        conceptId: 7,
+                        concept: "Concept 7 • Rising Action (The Middle)",
+                        instruction: "During the middle chapters of your school mystery, your young detective searches for a missing kura trophy. How should you sequence events to sustain momentum?",
+                        visualHTML: "🗺️",
+                        options: [
+                            "Link connected setbacks where each fresh clue raises the stakes and deepens the core puzzle",
+                            "Repeat the same easy search across four empty rooms until the culprit confesses by accident",
+                            "Solve the central mystery in chapter two and spend the remaining pages celebrating at school"
+                        ],
+                        correctAnswer: "Link connected setbacks where each fresh clue raises the stakes and deepens the core puzzle",
+                        hint: "Picture tension climbing a mountain slope—should events stay repetitive, or should every discovery complicate the next step?",
+                        successMsg: "Well crafted! Rising action links cause and effect so each obstacle pushes the stakes steadily toward the climax."
+                    },
+                    {
+                        conceptId: 8,
+                        concept: "Concept 8 • Resonant Closure (The Ending)",
+                        instruction: "Your protagonist has finally returned a lost family taonga after a demanding overland trek. What makes the closing paragraph feel emotionally resonant and complete?",
+                        visualHTML: "🌅",
+                        options: [
+                            "Resolve the central problem and reveal a quiet detail proving how the trek changed the hero",
+                            "End abruptly mid-conversation the very second the parcel arrives without any brief reflection",
+                            "Introduce a brand-new villain and five unresolved puzzles on the final page of a short story"
+                        ],
+                        correctAnswer: "Resolve the central problem and reveal a quiet detail proving how the trek changed the hero",
+                        hint: "After the big turning point, readers look for emotional closure. Which choice settles the main conflict and spotlights personal growth?",
+                        successMsg: "Ka pai! A resonant ending closes the core thread and lets readers witness how the journey reshaped the protagonist."
+                    },
+                    {
+                        conceptId: 9,
+                        concept: "Concept 9 • Framing with a Title",
+                        instruction: "You wrote a suspenseful tale about two cousins decoding secret ciphers inside an old kauri treehouse. Which title choice invites curious readers without spoiling the twist?",
+                        visualHTML: "🏷️",
+                        options: [
+                            "Whispers in the Kauri Canopy — an evocative title hinting at mystery without spoiling the plot",
+                            "Leo Finds Grandpa's Secret Floorboard Map — a literal title revealing the ending on the cover",
+                            "My Term Three English Adventure Story — a plain school label that hides what makes it unique"
+                        ],
+                        correctAnswer: "Whispers in the Kauri Canopy — an evocative title hinting at mystery without spoiling the plot",
+                        hint: "Compare which title sparks curiosity and conveys the forest atmosphere while protecting the story's final secret.",
+                        successMsg: "Brilliant choice! Strong titles evoke atmosphere and intrigue while guarding the surprises inside the pages."
+                    },
+                    {
+                        conceptId: 10,
+                        concept: "Concept 10 • The Back-Cover Blurb",
+                        instruction: "Your class is printing a bound anthology and you must compose a sixty-word back-cover blurb. Which content belongs inside an effective back-cover pitch?",
+                        visualHTML: "👀",
+                        options: [
+                            "A vivid hook introducing the hero, the central dilemma, and a compelling hint of the stakes",
+                            "A chapter-by-chapter summary explaining exactly how the hero defeats the rival on page ninety",
+                            "An alphabetical directory listing every minor character's age, height, and favourite lunch item"
+                        ],
+                        correctAnswer: "A vivid hook introducing the hero, the central dilemma, and a compelling hint of the stakes",
+                        hint: "Think about why readers flip a book over in a library—they want to taste the conflict and stakes, not read the ending early.",
+                        successMsg: "Tino pai! A sharp blurb spotlights the hero and rising dilemma to draw readers eagerly into page one."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "3. Sprout: Precision Wordcraft",
+                icon: "✨",
+                subject: "Nouns, Verbs, Adjectives, Adverbs & Dialogue",
+                characterId: "svg-kiwi",
+                questions: [
+                    {
+                        conceptId: 11,
+                        concept: "Concept 11 • Concrete & Specific Nouns",
+                        instruction: "While revising a bush walk scene, you spot the vague sentence: 'The bird sat on a big tree eating stuff.' Which rewrite uses specific nouns best?",
+                        visualHTML: "🌿",
+                        options: [
+                            "A plump kererū perched on a gnarled tōtara, feasting on ripe purple berries at dawn",
+                            "A very nice animal sat on a huge wooden plant, eating some yummy round things early",
+                            "The feathered creature rested on a tall garden object while munching tasty red food"
+                        ],
+                        correctAnswer: "A plump kererū perched on a gnarled tōtara, feasting on ripe purple berries at dawn",
+                        hint: "Compare broad umbrella labels like 'animal' or 'object' against exact naming words that instantly focus a vivid Aotearoa picture.",
+                        successMsg: "Ka pai! Specific, concrete nouns replace blurry placeholders with crisp images your reader can instantly picture."
+                    },
+                    {
+                        conceptId: 12,
+                        concept: "Concept 12 • Vivid Action Verbs",
+                        instruction: "You want readers to feel your character's heavy exhaustion while climbing Mount Taranaki's lower ridge. Which verb choice conveys tired movement most powerfully?",
+                        visualHTML: "🥾",
+                        options: [
+                            "Hemi trudged up the steep gravel switchback, his muddy boots scraping each rock",
+                            "Hemi walked very slowly and tiredly up the steep gravel switchback after midday",
+                            "Hemi went steadily upward along the gravel switchback in a super exhausted mood"
+                        ],
+                        correctAnswer: "Hemi trudged up the steep gravel switchback, his muddy boots scraping each rock",
+                        hint: "Skilled authors let one muscular verb carry the feeling instead of propping up a plain verb like 'walked' or 'went' with extra filler.",
+                        successMsg: "Spot on! Replacing 'walked slowly' with a precise action verb like 'trudged' packs energy and emotion into one word."
+                    },
+                    {
+                        conceptId: 13,
+                        concept: "Concept 13 • Selective Adjectives",
+                        instruction: "A classmate writes: 'The huge, gigantic, massive, enormous wave crashed on the wet, damp beach.' What is the most constructive editorial advice you can offer?",
+                        visualHTML: "🌊",
+                        options: [
+                            "Trim the repetitive synonyms and keep one or two fresh sensory adjectives that earn space",
+                            "Add three extra size adjectives before beach so both nouns share identical describing counts",
+                            "Erase every single adjective from the entire chapter because describing words always clutter"
+                        ],
+                        correctAnswer: "Trim the repetitive synonyms and keep one or two fresh sensory adjectives that earn space",
+                        hint: "Notice how 'huge, gigantic, massive, enormous' all express the exact same meaning. Does stacking duplicates sharpen or weaken imagery?",
+                        successMsg: "Ka pai! Selective sensory adjectives hit much harder than crowded strings of repetitive synonyms."
+                    },
+                    {
+                        conceptId: 14,
+                        concept: "Concept 14 • Strategic Adverbs",
+                        instruction: "Compare these three sentences drafted for a tense midnight stealth scene. Which sentence uses an adverb purposefully instead of echoing what the verb already implies?",
+                        visualHTML: "🤫",
+                        options: [
+                            "Maya smiled nervously as the wooden floorboards creaked behind the locked pantry",
+                            "Maya whispered quietly and softly into her younger brother's ear in the hallway",
+                            "Maya sprinted fast and quickly across the moonlit courtyard right to the gate"
+                        ],
+                        correctAnswer: "Maya smiled nervously as the wooden floorboards creaked behind the locked pantry",
+                        hint: "Check which adverb adds a fresh layer of contrast—whispering is already quiet and sprinting is already fast!",
+                        successMsg: "Sharp eye! Great adverbs add unexpected nuance, like 'smiled nervously', rather than repeating meaning already inside the verb."
+                    },
+                    {
+                        conceptId: 15,
+                        concept: "Concept 15 • Crisp, Realistic Dialogue",
+                        instruction: "Two camp teammates are debating whether to cross a swollen stream before dusk. Which dialogue habit keeps their conversation natural, tense, and easy to follow?",
+                        visualHTML: "💬",
+                        options: [
+                            "Start a new line for each speaker change and let their chosen words show personality",
+                            "Pack both speakers' lines into one solid paragraph so the printed page looks fuller",
+                            "Open every tense argument with polite small talk about weather before mentioning danger"
+                        ],
+                        correctAnswer: "Start a new line for each speaker change and let their chosen words show personality",
+                        hint: "Think about what helps readers track who is talking effortlessly while keeping urgent scenes lively and authentic.",
+                        successMsg: "Tino pai! New speaker, new line keeps dialogue readable, and purposeful speech reveals character without small-talk filler."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "4. Sprout: Purpose & Craft",
+                icon: "💎",
+                subject: "Entertain, Inform, Persuade, Draft & Revise",
+                characterId: "svg-kereru",
+                questions: [
+                    {
+                        conceptId: 16,
+                        concept: "Concept 16 • Writing to Entertain",
+                        instruction: "You are writing a lively short story about a mischievous kea unzipping hikers' packs at Arthur's Pass. What is your primary author's purpose in this piece?",
+                        visualHTML: "🦜",
+                        options: [
+                            "To entertain readers by sparking imagination, comic timing, and genuine emotional enjoyment",
+                            "To instruct park rangers on official Department of Conservation tent-locking regulations",
+                            "To persuade alpine visitors that overnight camping in national parks should stop permanently"
+                        ],
+                        correctAnswer: "To entertain readers by sparking imagination, comic timing, and genuine emotional enjoyment",
+                        hint: "Focus on the main effect a humorous story aims to spark in its readers compared with a safety manual or policy argument.",
+                        successMsg: "Ka pai! Writing to entertain delights readers through storytelling craft, vivid moments, and emotional engagement."
+                    },
+                    {
+                        conceptId: 17,
+                        concept: "Concept 17 • Writing to Inform",
+                        instruction: "Your teacher asks you to compose an information report explaining why native wētā matter to Aotearoa's forest floors. Which approach best serves an informative purpose?",
+                        visualHTML: "🪲",
+                        options: [
+                            "Organise verified ecological facts under clear subheadings using objective, exact vocabulary",
+                            "Invent funny talking wētā characters who sing midnight songs about munching crunchy leaves",
+                            "Use angry exclamation marks arguing that anyone nervous around insects is completely wrong"
+                        ],
+                        correctAnswer: "Organise verified ecological facts under clear subheadings using objective, exact vocabulary",
+                        hint: "An informative text acts like a trustworthy guide—does it rely on fictional dialogue and emotional rants, or clear, verified facts?",
+                        successMsg: "Exactly! Informative writing prioritises accuracy, clear structure, and objective language so readers can trust the knowledge."
+                    },
+                    {
+                        conceptId: 18,
+                        concept: "Concept 18 • Writing to Persuade",
+                        instruction: "You are writing a persuasive letter to your school board requesting shaded native kōwhai trees beside the playground. Which strategy builds the strongest case?",
+                        visualHTML: "💌",
+                        options: [
+                            "Share sun-safety and birdlife evidence, address budget concerns, and maintain respectful tone",
+                            "Repeat 'please say yes because everyone wants shade!' ten times in bold capital letters",
+                            "Submit a fictional poem about magic forests without mentioning shade, cost, or student health"
+                        ],
+                        correctAnswer: "Share sun-safety and birdlife evidence, address budget concerns, and maintain respectful tone",
+                        hint: "Decision-makers respond to logic and fairness. Which option supports your request with real evidence and answers likely questions?",
+                        successMsg: "Ka pai! Strong persuasion unites solid evidence, awareness of the reader's concerns, and a calm, credible voice."
+                    },
+                    {
+                        conceptId: 19,
+                        concept: "Concept 19 • Protecting the First Draft",
+                        instruction: "You have twenty-five minutes to draft an adventure scene, but you keep erasing line one chasing perfection. What is the smartest drafting strategy right now?",
+                        visualHTML: "📝",
+                        options: [
+                            "Keep writing forward to capture the whole scene's energy, saving fine polishing for revision",
+                            "Spend all twenty-five minutes perfecting line one so the rest of the chapter waits a month",
+                            "Close your notebook immediately because skilled published authors never write messy drafts"
+                        ],
+                        correctAnswer: "Keep writing forward to capture the whole scene's energy, saving fine polishing for revision",
+                        hint: "Inventing ideas and proofreading punctuation simultaneously overloads working memory. Which approach keeps creative flow moving?",
+                        successMsg: "Spot on! Separating rough drafting from editing frees working memory to build full scenes before polishing them."
+                    },
+                    {
+                        conceptId: 20,
+                        concept: "Concept 20 • Revising vs. Proofreading",
+                        instruction: "Your rough draft is complete and ready to strengthen before publishing. What is the real difference between revising a draft and proofreading a draft?",
+                        visualHTML: "💎",
+                        options: [
+                            "Revising improves ideas, flow, and word choice; proofreading fixes spelling and punctuation",
+                            "Revising means copying identical sentences neatly in ink; proofreading means adding drawings",
+                            "Revising only checks capital letters on line one; proofreading removes whole middle chapters"
+                        ],
+                        correctAnswer: "Revising improves ideas, flow, and word choice; proofreading fixes spelling and punctuation",
+                        hint: "Think big-picture architecture first, surface polish last: one stage reshapes meaning and clarity, while the final pass catches errors.",
+                        successMsg: "Tino pai! Revising strengthens structure and voice, whereas proofreading ensures clean surface accuracy before publishing."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "5. Sprout: Reader Structure",
+                icon: "📚",
+                subject: "Publishing, Audience, Tone & Paragraphs",
+                characterId: "svg-kea",
+                questions: [
+                    {
+                        conceptId: 21,
+                        concept: "Concept 21 • Meaningful Publishing",
+                        instruction: "Your group has finalised an illustrated report on protecting little blue penguins for the school newsletter. What makes the publishing stage truly worthwhile?",
+                        visualHTML: "🌍",
+                        options: [
+                            "Formatting the clean, proofread article attractively and sharing it with a real community",
+                            "Uploading your unedited brainstorming scribbles straight online without checking layout",
+                            "Keeping the finished piece tucked inside a desk drawer so nobody can ever read your work"
+                        ],
+                        correctAnswer: "Formatting the clean, proofread article attractively and sharing it with a real community",
+                        hint: "Why do writers go through the publishing step? Consider how thoughtful layout and real readers complete the communication loop.",
+                        successMsg: "Ka pai! Publishing honours your effort by presenting polished ideas clearly to the real audience they were written for."
+                    },
+                    {
+                        conceptId: 22,
+                        concept: "Concept 22 • Adapting to Audience",
+                        instruction: "You must explain river water-testing findings twice: once to Year 2 buddies and once to regional council scientists. What should shift between both texts?",
+                        visualHTML: "👥",
+                        options: [
+                            "Your vocabulary depth, sentence complexity, and examples matched to each group's knowledge",
+                            "Your actual river test measurements, altering numbers so one version sounds more dramatic",
+                            "Nothing at all, because dense technical paragraphs work equally well for six-year-olds too"
+                        ],
+                        correctAnswer: "Your vocabulary depth, sentence complexity, and examples matched to each group's knowledge",
+                        hint: "The core truth never changes—so what should a thoughtful writer adjust when addressing six-year-olds versus adult scientists?",
+                        successMsg: "Excellent! Audience awareness tailors language, tone, and examples to your readers while keeping the facts accurate."
+                    },
+                    {
+                        conceptId: 23,
+                        concept: "Concept 23 • Shaping Tone (Attitude)",
+                        instruction: "Compare two storm openings: 'Shadows clawed at the shutters' versus 'Rain threw a noisy rooftop party.' Which literary element creates their contrasting feel?",
+                        visualHTML: "🎭",
+                        options: [
+                            "Tone—the first uses eerie verbs to build dread, while the second creates a playful mood",
+                            "Topic—the first sentence describes a gale while the second sentence is a school concert",
+                            "Grammar—the first sentence is complete while the second sentence is missing a main verb"
+                        ],
+                        correctAnswer: "Tone—the first uses eerie verbs to build dread, while the second creates a playful mood",
+                        hint: "Both lines describe the exact same stormy night! Notice how the author's verb choices transform the emotional attitude.",
+                        successMsg: "Ka pai! Tone is the emotional attitude projected by your word choices—turning the same event eerie, warm, or playful."
+                    },
+                    {
+                        conceptId: 24,
+                        concept: "Concept 24 • Strategic Chapter Breaks",
+                        instruction: "While drafting a longer mystery novella for your term project, where is the sharpest place to close Chapter Three and open Chapter Four?",
+                        visualHTML: "🔖",
+                        options: [
+                            "At a natural shift in time, place, or suspense—leaving a fresh question pulling readers on",
+                            "Exactly every three hundred words, even if you slice right across an urgent spoken sentence",
+                            "Only after the whole mystery ends, keeping all forty pages inside one unbroken giant chapter"
+                        ],
+                        correctAnswer: "At a natural shift in time, place, or suspense—leaving a fresh question pulling readers on",
+                        hint: "Remember why gripping novels make you say 'just one more chapter!'—what happens right at a well-timed chapter ending?",
+                        successMsg: "Spot on! Thoughtful chapter breaks manage pacing, mark transitions cleanly, and build anticipation for what comes next."
+                    },
+                    {
+                        conceptId: 25,
+                        concept: "Concept 25 • Paragraph Unity",
+                        instruction: "Your factual report on Aotearoa's volcanic plateau has one giant block mixing eruptions, alpine plants, and ski safety rules together. How should you restructure it?",
+                        visualHTML: "🧱",
+                        options: [
+                            "Split it into three focused paragraphs, each anchored by a clear topic sentence on one idea",
+                            "Keep every sentence merged together and simply insert random blank gaps every three lines",
+                            "Delete the alpine plants and ski safety facts entirely so the whole report stays one block"
+                        ],
+                        correctAnswer: "Split it into three focused paragraphs, each anchored by a clear topic sentence on one idea",
+                        hint: "Paragraphs reduce cognitive overload by chunking ideas logically. How many distinct subtopics are packed inside that wall of text?",
+                        successMsg: "Tino pai! Each paragraph should unify one main idea around a topic sentence, making complex prose effortless to scan."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "6. Sprout: Sound, Logic & Synthesis",
+                icon: "🎵",
+                subject: "Sound Words, Similes, Fact vs. Opinion & Summary",
+                characterId: "svg-whio",
+                questions: [
+                    {
+                        conceptId: 26,
+                        concept: "Concept 26 • Sensory Onomatopoeia",
+                        instruction: "You are describing a quiet evening campfire beside Lake Taupō at dusk. Which sentence weaves onomatopoeia skillfully into the scene's natural atmosphere?",
+                        visualHTML: "🔥",
+                        options: [
+                            "Dry mānuka twigs snapped and crackled while glowing embers hissed on damp stones",
+                            "The bright campfire made lots of noisy evening sounds beside the still lake bank",
+                            "BOOM, CRASH, FIZZ, and KAPOW echoed loudly while the small campfire kept burning"
+                        ],
+                        correctAnswer: "Dry mānuka twigs snapped and crackled while glowing embers hissed on damp stones",
+                        hint: "Listen for sound-imitating words that genuinely match a quiet lakeside fire rather than comic-book explosions or vague labels.",
+                        successMsg: "Ka pai! Well-chosen onomatopoeia blends naturally into prose so readers can almost hear the scene come alive."
+                    },
+                    {
+                        conceptId: 27,
+                        concept: "Concept 27 • Similes (Explicit Comparison)",
+                        instruction: "You want readers to sense how calm and dependable your grandfather stays during a winter blackout. Which sentence uses a simile accurately?",
+                        visualHTML: "🕯️",
+                        options: [
+                            "Grandad stayed as steady as a pounamu boulder while the storm rattled our windows",
+                            "Grandad became a solid pounamu boulder standing silently inside our dark kitchen",
+                            "Grandad calmly preferred sitting near the warm stove whenever the power went out"
+                        ],
+                        correctAnswer: "Grandad stayed as steady as a pounamu boulder while the storm rattled our windows",
+                        hint: "Look for the structural signal separating a simile from a metaphor: a simile compares two unlike things explicitly using 'like' or 'as'.",
+                        successMsg: "Spot on! Similes link two unlike things using 'like' or 'as', transforming an abstract trait into a vivid image."
+                    },
+                    {
+                        conceptId: 28,
+                        concept: "Concept 28 • Sentence Rhythm & Pacing",
+                        instruction: "During an intense chase across a swinging bridge, every sentence in your draft runs twenty-five words long. How should you adjust rhythm to boost urgency?",
+                        visualHTML: "🥁",
+                        options: [
+                            "Mix crisp short sentences with longer flowing ones so the beat speeds up as danger nears",
+                            "Force every sentence in the entire novel to stay exactly four words from start to finish",
+                            "Chain every action with 'and then' so the whole bridge chase forms one ninety-word line"
+                        ],
+                        correctAnswer: "Mix crisp short sentences with longer flowing ones so the beat speeds up as danger nears",
+                        hint: "Read sentences aloud like music—short punchy beats accelerate suspense, while longer lines give readers room to breathe.",
+                        successMsg: "Ka pai! Varying sentence length creates natural rhythm and lets your prose mirror the rising heartbeat of the scene."
+                    },
+                    {
+                        conceptId: 29,
+                        concept: "Concept 29 • Fact vs. Opinion",
+                        instruction: "You are fact-checking an online conservation article about Aotearoa's rare native parrots. Which statement qualifies as a verifiable fact rather than personal opinion?",
+                        visualHTML: "🔍",
+                        options: [
+                            "Kākāpō are nocturnal, flightless parrots endemic to Aotearoa with fewer than 260 alive",
+                            "Kākāpō are unmistakably the most charming and lovable native birds anywhere in Oceania",
+                            "Every primary school across New Zealand ought to adopt Kākāpō as its official mascot"
+                        ],
+                        correctAnswer: "Kākāpō are nocturnal, flightless parrots endemic to Aotearoa with fewer than 260 alive",
+                        hint: "Test each claim carefully: which one can be proven objectively using scientific records instead of personal taste or preference?",
+                        successMsg: "Tino pai! Facts can be verified through reliable evidence, whereas opinions express personal judgements, tastes, or wishes."
+                    },
+                    {
+                        conceptId: 30,
+                        concept: "Concept 30 • Synthesising a Summary",
+                        instruction: "You just read a four-page feature on how Māori navigators read Pacific ocean swells and star paths. What makes a truly strong study summary?",
+                        visualHTML: "📋",
+                        options: [
+                            "Distil only the central ideas in your own concise words, leaving minor trivia behind",
+                            "Copy the author's three favourite paragraphs word-for-word without changing a single phrase",
+                            "Write a five-page retelling packed with every minor date, footnote, and side anecdote"
+                        ],
+                        correctAnswer: "Distil only the central ideas in your own concise words, leaving minor trivia behind",
+                        hint: "A true summary shrinks a text to its essential backbone—rephrasing in your own words proves genuine comprehension.",
+                        successMsg: "Brilliant! Summarising in your own words filters signal from noise and anchors key concepts in long-term memory."
+                    }
+                ]
+            },
+            {
+                id: 7,
+                title: "7. Stem: Tension & Deeper Meaning",
+                icon: "🪁",
+                subject: "Brainstorming, Hooks, Suspense, Climax & Theme",
+                characterId: "svg-tui",
+                questions: [
+                    {
+                        conceptId: 31,
+                        concept: "Concept 31 • Divergent Brainstorming",
+                        instruction: "Your class is inventing original stories inspired by local pūrākau and modern city life. Why does structured brainstorming beat rushing straight into draft one?",
+                        visualHTML: "🪁",
+                        options: [
+                            "Exploring many varied angles first lets you compare, fuse, and pick your freshest concept",
+                            "Brainstorming guarantees that your very first quick thought will automatically win awards",
+                            "Drawing an idea web replaces writing real paragraphs because bubbles count as final prose"
+                        ],
+                        correctAnswer: "Exploring many varied angles first lets you compare, fuse, and pick your freshest concept",
+                        hint: "Our first idea is often the most familiar cliché. What happens when you let several contrasting thoughts collide before choosing?",
+                        successMsg: "Ka pai! Divergent brainstorming moves past obvious clichés so you can combine unexpected ideas into something original."
+                    },
+                    {
+                        conceptId: 32,
+                        concept: "Concept 32 • The Opening Hook",
+                        instruction: "You want judges at a regional young writers' showcase intrigued from sentence one of your coastal mystery. Which opening hook pulls readers straight in?",
+                        visualHTML: "🎣",
+                        options: [
+                            "The glass bottle wasn't on the tideline ten minutes ago, and the ink inside was still wet",
+                            "Hello, my name is Sam, I am eleven years old, and today I am writing an island adventure",
+                            "It was a bright Saturday morning when Sam woke up early, brushed his teeth, and ate toast"
+                        ],
+                        correctAnswer: "The glass bottle wasn't on the tideline ten minutes ago, and the ink inside was still wet",
+                        hint: "Spot which first sentence immediately sparks an urgent mystery in the reader's mind rather than warming up with daily routines.",
+                        successMsg: "Spot on! A magnetic hook drops readers right into intrigue, tension, or an unexplained clue they must investigate."
+                    },
+                    {
+                        conceptId: 33,
+                        concept: "Concept 33 • Sustaining Suspense",
+                        instruction: "Your protagonist hears slow boots approaching the locked boatshed where she is hiding. Which craft choice builds true suspense instead of rushing past?",
+                        visualHTML: "🐾",
+                        options: [
+                            "Stretch seconds with sensory clues and delay revealing who is outside until the latch clicks",
+                            "Tell readers immediately in brackets that it is only her kind neighbour carrying a spare torch",
+                            "Skip straight to breakfast the next morning and report in one line that she escaped safely"
+                        ],
+                        correctAnswer: "Stretch seconds with sensory clues and delay revealing who is outside until the latch clicks",
+                        hint: "Suspense thrives in the space between a tense question and its answer. Which technique widens that anticipation?",
+                        successMsg: "Ka pai! Slowing crucial seconds with sensory clues and withheld answers keeps readers gripping the edge of the page."
+                    },
+                    {
+                        conceptId: 34,
+                        concept: "Concept 34 • The Climax (Turning Point)",
+                        instruction: "Your concert drama builds toward a decisive night when a shy violinist must step up for an injured soloist. What marks the story's climax?",
+                        visualHTML: "🎻",
+                        options: [
+                            "The peak moment of highest tension where her brave choice decides whether she succeeds",
+                            "The calm opening afternoon where she buys fresh violin rosin two weeks before concert night",
+                            "The quiet epilogue where she hangs her framed music certificate on her wall next Monday"
+                        ],
+                        correctAnswer: "The peak moment of highest tension where her brave choice decides whether she succeeds",
+                        hint: "Locate the summit of the narrative mountain—the irreversible turning point every earlier chapter has been climbing toward.",
+                        successMsg: "Exactly! The climax is the emotional and plot summit where your protagonist confronts the central conflict head-on."
+                    },
+                    {
+                        conceptId: 35,
+                        concept: "Concept 35 • Uncovering Theme",
+                        instruction: "In a novel, two rival neighbours unite to repair a flood-damaged community hall and form real trust. Which line expresses theme rather than plot?",
+                        visualHTML: "💝",
+                        options: [
+                            "Working together toward a shared community goal can heal old divisions and nurture trust",
+                            "Two neighbours haul buckets, mops, and timber to rebuild a soaked hall after winter rain",
+                            "Rural community halls should always be engineered on tall concrete piles above flood lines"
+                        ],
+                        correctAnswer: "Working together toward a shared community goal can heal old divisions and nurture trust",
+                        hint: "Plot summarises what literally happens to characters; theme captures the deeper human insight a reader carries beyond the book.",
+                        successMsg: "Tino pai! Theme is the universal truth woven beneath the plot—demonstrated through character action rather than lectured."
+                    }
+                ]
+            },
+            {
+                id: 8,
+                title: "8. Stem: Figurative & Media Craft",
+                icon: "🎩",
+                subject: "Alliteration, Metaphor, Hyperbole, POV & News",
+                characterId: "svg-ruru",
+                questions: [
+                    {
+                        conceptId: 36,
+                        concept: "Concept 36 • Purposeful Alliteration",
+                        instruction: "You are crafting a lyric poem capturing a hushed river valley at sunrise. Which poetic line uses alliteration intentionally to reinforce the soothing mood?",
+                        visualHTML: "🎹",
+                        options: [
+                            "Silver streams slipped silently past sleeping stones beneath the cool dawn mist",
+                            "The bright sun rose gently above muddy green hills beside a winding valley path",
+                            "Clear water flowed quickly down from snowy mountain peaks into the quiet canyon"
+                        ],
+                        correctAnswer: "Silver streams slipped silently past sleeping stones beneath the cool dawn mist",
+                        hint: "Listen to the starting consonant sounds of neighbouring words—which line repeats soft 's' sounds to echo gentle water?",
+                        successMsg: "Ka pai! Purposeful alliteration mirrors a scene's atmosphere—here, hushed 's' sounds evoke softly flowing water."
+                    },
+                    {
+                        conceptId: 37,
+                        concept: "Concept 37 • Metaphor (Direct Transformation)",
+                        instruction: "You want to capture how fiercely a southerly storm swept across Cook Strait overnight. Which sentence uses a metaphor rather than a simile or fact?",
+                        visualHTML: "🌪️",
+                        options: [
+                            "The southerly storm was a prowling grey wolf howling across the harbour cliffs",
+                            "The southerly storm howled just like a hungry wolf prowling the harbour cliffs",
+                            "Fierce wind gusts reached ninety kilometres per hour across Cook Strait tonight"
+                        ],
+                        correctAnswer: "The southerly storm was a prowling grey wolf howling across the harbour cliffs",
+                        hint: "Check the comparison bridge: a simile says one thing is 'like' another, while a metaphor boldly declares one thing 'is' another.",
+                        successMsg: "Spot on! Metaphors fuse two unlike things directly—without 'like' or 'as'—to forge bold, immediate imagery."
+                    },
+                    {
+                        conceptId: 38,
+                        concept: "Concept 38 • Hyperbole (Comic Overstatement)",
+                        instruction: "In a playful diary about cross-country practice, your narrator writes: 'I ran a million kilometres uphill and my lungs turned into volcanoes.' Why does hyperbole work?",
+                        visualHTML: "🌋",
+                        options: [
+                            "Obvious exaggeration adds humour and amplifies exhaustion without expecting literal belief",
+                            "It convinces gullible readers that the runner genuinely broke a global marathon record",
+                            "It supplies exact scientific distance data needed for an official school athletics log"
+                        ],
+                        correctAnswer: "Obvious exaggeration adds humour and amplifies exhaustion without expecting literal belief",
+                        hint: "Is the narrator trying to deceive anyone, or stretching reality so far that readers smile and immediately feel their exhaustion?",
+                        successMsg: "Ka pai! Hyperbole uses deliberate overstatement to heighten comedy or feeling—never intended as literal truth."
+                    },
+                    {
+                        conceptId: 39,
+                        concept: "Concept 39 • Point of View (POV Lens)",
+                        instruction: "You want readers closely sharing your detective's private doubts without knowing what any suspect is thinking. Which narrative point of view fits that goal best?",
+                        visualHTML: "📷",
+                        options: [
+                            "First-person ('I') so readers remain tightly locked inside the detective's own clues",
+                            "Third-person all-knowing so readers instantly read every suspect's secret guilty plans",
+                            "Second-person ('you') instructional style like a cookbook listing steps to bake scones"
+                        ],
+                        correctAnswer: "First-person ('I') so readers remain tightly locked inside the detective's own clues",
+                        hint: "Match the camera lens to your mystery goal: if readers can read the culprit's mind in chapter one, what happens to suspense?",
+                        successMsg: "Sharp thinking! First-person point of view creates an intimate voice and protects mystery by limiting what readers see."
+                    },
+                    {
+                        conceptId: 40,
+                        concept: "Concept 40 • Journalism & The Lead",
+                        instruction: "You are filing a front-page school newspaper report on students restoring a local wetland. Where should the essential Who, What, Where, When, and Why sit?",
+                        visualHTML: "📰",
+                        options: [
+                            "Right inside the opening lead paragraph using the inverted pyramid for quick scanning",
+                            "Hidden as a dramatic twist in the final line so the report reads like mystery fiction",
+                            "Tucked inside tiny photo captions without mentioning when or where the planting began"
+                        ],
+                        correctAnswer: "Right inside the opening lead paragraph using the inverted pyramid for quick scanning",
+                        hint: "Unlike mystery fiction, news readers scan rapidly for core facts up front. Which layout puts vital answers right at the top?",
+                        successMsg: "Tino pai! Journalists use the inverted pyramid—leading with Who, What, Where, When, and Why before adding supporting quotes."
+                    }
+                ]
+            },
+            {
+                id: 9,
+                title: "9. Stem: Public Voice & Inquiry",
+                icon: "🎤",
+                subject: "Interviews, Attribution, Reviews & Debate",
+                characterId: "svg-takahe",
+                questions: [
+                    {
+                        conceptId: 41,
+                        concept: "Concept 41 • Open-Ended Interviews",
+                        instruction: "You are interviewing a marine biologist for your kura podcast about restoring local kelp forests. Which question will invite the richest story and memorable quote?",
+                        visualHTML: "🎤",
+                        options: [
+                            "What surprised you most when kelp returned to this bay, and how did the reef fish react?",
+                            "Do you enjoy working near the sunny coastline during calm summer mornings after school?",
+                            "Is bull kelp a slippery brown seaweed species that grows on submerged rocky reefs here?"
+                        ],
+                        correctAnswer: "What surprised you most when kelp returned to this bay, and how did the reef fish react?",
+                        hint: "Closed questions invite brief 'yes' or 'no' replies. Which open-ended question unlocks storytelling, reflection, and vivid detail?",
+                        successMsg: "Ka pai! Open-ended 'what' and 'how' questions draw out authentic stories and quotable insights during interviews."
+                    },
+                    {
+                        conceptId: 42,
+                        concept: "Concept 42 • Authorship & Attribution",
+                        instruction: "You included two recovery statistics from a DOC wildlife report inside your essay on takahē conservation. Why should you sign your work and credit that source?",
+                        visualHTML: "✒️",
+                        options: [
+                            "It honours your own synthesis while proving where your evidence came from to build trust",
+                            "Naming outside sources weakens your own essay, so hiding where numbers came from helps",
+                            "Source attribution only applies to university scientists and never matters in school work"
+                        ],
+                        correctAnswer: "It honours your own synthesis while proving where your evidence came from to build trust",
+                        hint: "Think about intellectual honesty and reader confidence: how does citing a reliable source actually strengthen your own voice?",
+                        successMsg: "Spot on! Honest attribution respects other researchers while boosting your own credibility as a trustworthy author."
+                    },
+                    {
+                        conceptId: 43,
+                        concept: "Concept 43 • Balanced Book Reviews",
+                        instruction: "Your library blog invites you to review a fantasy novel you mostly loved, though the middle dragged slightly. What makes a review genuinely useful to peers?",
+                        visualHTML: "🌟",
+                        options: [
+                            "Explain what shone and what slowed—without spoiling the ending—and name who will love it",
+                            "Post 'Ten out of ten, greatest book ever!' with zero notes on genre, pacing, or characters",
+                            "Reveal the final plot twist in line one and tease anyone who disagrees with your rating"
+                        ],
+                        correctAnswer: "Explain what shone and what slowed—without spoiling the ending—and name who will love it",
+                        hint: "What truly helps a classmate decide whether to borrow a book? Specific, spoiler-free reasons beat vague hype or harshness.",
+                        successMsg: "Ka pai! Fair, evidence-based reviews guide fellow readers wisely while respecting both the author and future audiences."
+                    },
+                    {
+                        conceptId: 44,
+                        concept: "Concept 44 • Constructive Debating",
+                        instruction: "In a class debate on banning single-use snack wrappers, the opposing speaker notes reusable containers cost whānau extra money. How should you rebut respectfully?",
+                        visualHTML: "⚖️",
+                        options: [
+                            "Acknowledge their fair cost point, then share evidence for reused jars or a school swap kit",
+                            "Interrupt mid-sentence and declare to the judges that their team ignores our environment",
+                            "Ignore their budget concern completely and repeat your opening speech much louder instead"
+                        ],
+                        correctAnswer: "Acknowledge their fair cost point, then share evidence for reused jars or a school swap kit",
+                        hint: "Effective debaters challenge the idea, never the speaker. Which rebuttal proves careful listening and offers a workable solution?",
+                        successMsg: "Brilliant! Respectful rebuttal listens closely, validates real concerns, and responds with practical evidence and reasoning."
+                    },
+                    {
+                        conceptId: 45,
+                        concept: "Concept 45 • Ethical Power of Words",
+                        instruction: "Before posting feedback on a classmate's speech in your school forum, you pause to check your phrasing. Why does ethical word choice matter in daily life?",
+                        visualHTML: "🌈",
+                        options: [
+                            "Language shapes people's mana and confidence—thoughtful words can lift or quietly harm",
+                            "Comments typed online vanish quickly and never influence how classmates feel face to face",
+                            "Harsh bluntness always beats kindness because honesty and empathy can never work together"
+                        ],
+                        correctAnswer: "Language shapes people's mana and confidence—thoughtful words can lift or quietly harm",
+                        hint: "Words leave lasting footprints. How can a communicator stay honest while upholding another person's dignity and confidence?",
+                        successMsg: "Tino pai! Wise communicators use language with integrity—knowing their words can heal, encourage, and uphold mana."
+                    }
+                ]
+            },
+            {
+                id: 10,
+                title: "10. Bloom: Master Communicator",
+                icon: "👑",
+                subject: "Agency, Momentum, Bold Craft & Authentic Voice",
+                characterId: "svg-piwakawaka",
+                questions: [
+                    {
+                        conceptId: 46,
+                        concept: "Concept 46 • Protagonist Agency",
+                        instruction: "You are outlining an original fantasy novella set across Aotearoa's ancient bush. What gives your protagonist genuine agency from the opening chapter onward?",
+                        visualHTML: "🧭",
+                        options: [
+                            "Letting their active choices—both brave leaps and honest errors—drive key plot turns",
+                            "Having older side characters solve every crisis while your hero watches from the edge",
+                            "Relying on lucky random rescues whenever a genuinely tough decision appears on the path"
+                        ],
+                        correctAnswer: "Letting their active choices—both brave leaps and honest errors—drive key plot turns",
+                        hint: "Agency means steering the story rather than riding as a passive passenger. Which choice puts the hero's decisions in control?",
+                        successMsg: "Ka pai! Protagonist agency electrifies a narrative because every consequence flows directly from the hero's own choices."
+                    },
+                    {
+                        conceptId: 47,
+                        concept: "Concept 47 • Beating Writer's Block",
+                        instruction: "You feel stuck halfway through chapter four and the screen has sat blank for fifteen minutes. Which proven author's habit best restarts creative momentum?",
+                        visualHTML: "🌳",
+                        options: [
+                            "Take a brief outdoor break or freewrite five rough minutes from another character's lens",
+                            "Stare rigidly at the blinking cursor for two full hours refusing to type anything messy",
+                            "Erase chapters one through three in frustration and promise never to write fiction again"
+                        ],
+                        correctAnswer: "Take a brief outdoor break or freewrite five rough minutes from another character's lens",
+                        hint: "When working memory stalls under pressure, changing scenery or lowering the stakes for five minutes often unlocks new paths.",
+                        successMsg: "Spot on! Experienced authors beat writer's block with momentum tools—stepping outside or sketching freely on a scratch page."
+                    },
+                    {
+                        conceptId: 48,
+                        concept: "Concept 48 • Bold Creative Risks",
+                        instruction: "You imagine narrating a conservation story through the point of view of an ancient kauri tree watching centuries pass. Should you attempt this daring choice?",
+                        visualHTML: "🚀",
+                        options: [
+                            "Yes—testing unusual perspectives stretches your craft, and revision refines bold ideas",
+                            "No—always follow safe, predictable formulas so you never face revising a tricky draft",
+                            "Only if you copy another author's published tree story paragraph by paragraph first"
+                        ],
+                        correctAnswer: "Yes—testing unusual perspectives stretches your craft, and revision refines bold ideas",
+                        hint: "Think about the most memorable books you have read—did they play it entirely safe, or take imaginative risks and polish them?",
+                        successMsg: "Ka pai! Bold creative risks expand your range, and thoughtful revision shapes daring drafts into unforgettable stories."
+                    },
+                    {
+                        conceptId: 49,
+                        concept: "Concept 49 • Authentic Authorial Voice",
+                        instruction: "While polishing your showcase speech for Years 6–8, you wonder whether to swap natural phrasing for stiff academic jargon. What creates a memorable voice?",
+                        visualHTML: "❤️",
+                        options: [
+                            "Writing with honest curiosity, crisp imagery, and rhythms rooted in your own perspective",
+                            "Swapping every clear word for the longest thesaurus entry so listeners lose your point",
+                            "Imitating a dry textbook tone so none of your real humour or personality shines through"
+                        ],
+                        correctAnswer: "Writing with honest curiosity, crisp imagery, and rhythms rooted in your own perspective",
+                        hint: "True sophistication is clarity and honesty—not burying your ideas under heavy words nobody genuinely speaks.",
+                        successMsg: "Exactly! Authentic voice shines brightest when clarity, personal insight, and genuine care meet on the page."
+                    },
+                    {
+                        conceptId: 50,
+                        concept: "Concept 50 • The Master Communicator",
+                        instruction: "Looking back across all fifty concepts—from story architecture to journalism and debate—what defines a Master Communicator in Aotearoa today?",
+                        visualHTML: "👑",
+                        options: [
+                            "Someone who reads critically, listens deeply, and crafts honest words to inform and inspire",
+                            "Someone who memorises dictionary entries silently without sharing ideas or hearing others",
+                            "Someone who wins class debates by talking fastest and refusing ever to rethink a stance"
+                        ],
+                        correctAnswer: "Someone who reads critically, listens deeply, and crafts honest words to inform and inspire",
+                        hint: "Bring reading, listening, critical judgement, and expressive writing together—communication is always a bridge between people.",
+                        successMsg: "Tino pai rawa atu! You unite critical reading, empathy, and expressive craft—truly a Master Communicator!"
+                    }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           6. SAFE DOM HELPERS, CONFETTI & HUB RENDERING (Phases 1, 7 & 8)
+           - Zero innerHTML with dynamic text; cloneNode(true) for SVG templates
+           ===================================================================== */
+        function mountTemplateSvg(containerEl, templateId, customClass = null) {
+            if (!containerEl) return;
+            containerEl.textContent = '';
+            const tpl = document.getElementById(templateId);
+            if (!tpl || !tpl.content) return;
+            const clone = tpl.content.cloneNode(true);
+            if (customClass) {
+                const svgEl = clone.querySelector('svg');
+                if (svgEl) svgEl.setAttribute('class', customClass);
+            }
+            containerEl.appendChild(clone);
+        }
+
+        function burstPounamuConfetti(x, y) {
+            const symbols = ['🌿', '📖', '🪶', '✨', '🌟', '💡', '✒️', '👑'];
+            for (let i = 0; i < 24; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle text-4xl drop-shadow-md';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 80 + Math.random() * 155;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 360}deg`);
+
+                document.body.appendChild(particle);
+                scheduleSafeTimer(() => particle.remove(), 920);
+            }
+        }
+
+        // Fisher-Yates shuffle eliminating legacy Option A position bias
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function updateHubProgressBadge() {
+            const badge = document.getElementById('hub-progress-badge');
+            if (!badge) return;
+            badge.textContent = `⭐ ${GameState.masteredConcepts.size}/50 Concepts • ${GameState.completedLevels.size}/10 Chapters`;
+        }
+
+        function countMasteredInLevel(level) {
+            let count = 0;
+            level.questions.forEach(q => {
+                if (GameState.masteredConcepts.has(q.conceptId)) count++;
+            });
+            return count;
+        }
+
+        function renderHub() {
+            updateHubProgressBadge();
+            const container = document.getElementById('map-nodes');
+            if (!container) return;
+            container.textContent = '';
+
+            levelsData.forEach(level => {
+                const isLocked = !GameState.qaUnlockedAll && level.id > GameState.unlockedLevel;
+                const masteredCount = countMasteredInLevel(level);
+                const isCompleted = GameState.completedLevels.has(level.id) || masteredCount === level.questions.length;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `game-btn p-4 sm:p-5 rounded-3xl border-4 border-white text-left flex items-center gap-3.5 sm:gap-5 w-full ${
+                    isLocked
+                        ? 'bg-slate-200/90 level-locked text-slate-400'
+                        : isCompleted
+                            ? 'bg-emerald-50 hover:bg-emerald-100/90 ring-2 ring-emerald-300 shadow-lg'
+                            : 'bg-white hover:bg-emerald-50/75 shadow-lg'
+                }`;
+
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'text-4xl sm:text-5xl drop-shadow-md shrink-0';
+                iconDiv.textContent = isLocked ? '🔒' : level.icon;
+
+                const bodyDiv = document.createElement('div');
+                bodyDiv.className = 'flex-1 min-w-0';
+
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'text-base sm:text-2xl text-slate-800 truncate serif-heading';
+                titleDiv.textContent = level.title;
+
+                const metaRow = document.createElement('div');
+                metaRow.className = `text-[11px] sm:text-sm font-bold uppercase tracking-wider mt-1 flex flex-wrap items-center gap-1.5 ${isLocked ? 'text-slate-400' : 'text-teal-700'}`;
+
+                const subjectSpan = document.createElement('span');
+                subjectSpan.textContent = isLocked ? 'Complete previous chapter to unlock' : level.subject;
+                metaRow.appendChild(subjectSpan);
+
+                if (!isLocked) {
+                    const pill = document.createElement('span');
+                    if (isCompleted) {
+                        pill.className = 'inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-wide bg-emerald-200 text-emerald-950 px-2.5 py-0.5 rounded-full';
+                        pill.textContent = `✓ ${masteredCount}/${level.questions.length} Mastered`;
+                    } else {
+                        pill.className = 'inline-block text-[10px] sm:text-xs font-extrabold uppercase tracking-wide bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300';
+                        pill.textContent = `${masteredCount}/${level.questions.length} Briefs`;
+                    }
+                    metaRow.appendChild(pill);
+                }
+
+                bodyDiv.appendChild(titleDiv);
+                bodyDiv.appendChild(metaRow);
+                btn.appendChild(iconDiv);
+                btn.appendChild(bodyDiv);
+
+                if (!isLocked) {
+                    btn.addEventListener('click', () => loadLevel(level));
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        /* =====================================================================
+           7. LEVEL PLAY ENGINE, MASTERY STARS & SELF-PACED ADVANCE (Phases 3 & 7)
+           ===================================================================== */
+        function renderLevelStars(level) {
+            const progressContainer = document.getElementById('level-progress');
+            if (!progressContainer || !level) return;
+            progressContainer.textContent = '';
+
+            level.questions.forEach(q => {
+                const mastered = GameState.masteredConcepts.has(q.conceptId);
+                const star = document.createElement('span');
+                star.textContent = '⭐';
+                star.className = `text-xs sm:text-xl drop-shadow-sm ${mastered ? 'star-filled text-amber-400' : 'star-empty text-slate-300'}`;
+                progressContainer.appendChild(star);
+            });
+        }
+
+        function resetFeedbackBanner() {
+            const banner = document.getElementById('feedback-banner');
+            const nextWrap = document.getElementById('next-brief-wrap');
+            if (!banner || !nextWrap) return;
+            banner.classList.add('hidden');
+            banner.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-950', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+            nextWrap.classList.add('hidden');
+            GameState.lastFeedbackSpokenText = '';
+        }
+
+        function showFeedbackBanner(type, titleText, bodyText, isLastQuestion = false) {
+            const banner = document.getElementById('feedback-banner');
+            const titleEl = document.getElementById('feedback-title');
+            const textEl = document.getElementById('feedback-text');
+            const nextWrap = document.getElementById('next-brief-wrap');
+            const nextBtn = document.getElementById('btn-next-brief');
+            if (!banner || !titleEl || !textEl || !nextWrap || !nextBtn) return;
+
+            banner.classList.remove('hidden', 'bg-amber-50', 'border-amber-300', 'text-amber-950', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+
+            if (type === 'clue') {
+                banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+                titleEl.className = 'text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-1 text-amber-800';
+                nextWrap.classList.add('hidden');
+                GameState.lastFeedbackSpokenText = `Field clue: ${bodyText}`;
+            } else {
+                banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+                titleEl.className = 'text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-1 text-emerald-800';
+                nextBtn.textContent = isLastQuestion ? 'Complete Chapter 🏆' : 'Next Investigation ➡️';
+                nextWrap.classList.remove('hidden');
+                GameState.lastFeedbackSpokenText = bodyText;
+            }
+
+            titleEl.textContent = titleText;
+            textEl.textContent = bodyText;
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            clearPendingTimers();
+            hideLoadingOverlayImmediate();
+
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.isTransitioning = false;
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+            }
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            resetFeedbackBanner();
+            renderLevelStars(level);
+
+            document.getElementById('concept-badge').textContent = currentQ.concept;
+            document.getElementById('level-instruction').textContent = currentQ.instruction;
+
+            const visualBox = document.getElementById('level-visual');
+            visualBox.textContent = '';
+            const visualEmoji = document.createElement('div');
+            visualEmoji.textContent = currentQ.visualHTML;
+            visualBox.appendChild(visualEmoji);
+
+            const charWrap = document.getElementById('level-character');
+            mountTemplateSvg(charWrap, level.characterId);
+            charWrap.className = 'mb-1.5 sm:mb-3 z-10 transform scale-90 sm:scale-105 origin-bottom filter drop-shadow-2xl animate-float';
+
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.textContent = '';
+
+            // Phase 1: Soft Pounamu-harmonised pastel option cards
+            const colors = [
+                'bg-emerald-50 border-emerald-300 text-emerald-950',
+                'bg-teal-50 border-teal-300 text-teal-950',
+                'bg-amber-50 border-amber-300 text-amber-950'
+            ];
+
+            const displayOptions = shuffleArray(currentQ.options);
+
+            displayOptions.forEach((opt, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-3 w-full';
+
+                const baseBtnClass = `option-answer-btn game-btn ${colors[idx % colors.length]} hover:brightness-95 font-bold text-sm sm:text-lg py-3.5 px-4 sm:py-5 sm:px-6 rounded-3xl border-4 flex-1 h-auto min-h-[76px] sm:min-h-[88px] whitespace-normal break-words leading-snug flex items-center justify-center text-center shadow-lg relative overflow-hidden`;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = baseBtnClass;
+                btn.dataset.baseClass = baseBtnClass;
+                btn.dataset.cooldown = 'false';
+
+                const labelSpan = document.createElement('span');
+                labelSpan.className = 'relative z-10';
+                labelSpan.textContent = opt;
+                btn.appendChild(labelSpan);
+
+                btn.addEventListener('click', () => checkAnswer(opt, level, btn));
+
+                const ttsOptionBtn = document.createElement('button');
+                ttsOptionBtn.type = 'button';
+                ttsOptionBtn.dataset.silentClick = 'true';
+                ttsOptionBtn.className = 'option-tts-btn game-btn bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-950 rounded-3xl border-4 px-3 sm:px-4 flex items-center justify-center text-lg sm:text-2xl shadow-lg shrink-0';
+                ttsOptionBtn.title = 'Listen to this choice (Tap again to stop)';
+                ttsOptionBtn.setAttribute('aria-label', `Listen to choice: ${opt}`);
+                ttsOptionBtn.textContent = '🔊';
+                ttsOptionBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (GameState.isTransitioning) return;
+                    SpeechEngine.toggleSpeak(opt, btn);
+                });
+
+                row.appendChild(btn);
+                row.appendChild(ttsOptionBtn);
+                optionsContainer.appendChild(row);
+            });
+
+            document.getElementById('level-playarea').scrollTop = 0;
+            SpeechEngine.speak(currentQ.instruction, null, document.getElementById('instruction-box'));
+        }
+
+        function checkAnswer(selected, level, btnElement) {
+            if (GameState.isTransitioning || GameState.hasMasteredCurrentQuestion) return;
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const allAnswerBtns = document.getElementById('level-options').querySelectorAll('.option-answer-btn');
+
+            if (selected === currentQ.correctAnswer) {
+                GameState.hasMasteredCurrentQuestion = true;
+                GameState.masteredConcepts.add(currentQ.conceptId);
+                renderLevelStars(level);
+                SoundManager.playSuccess();
+
+                allAnswerBtns.forEach(b => {
+                    b.disabled = true;
+                    if (b !== btnElement) b.classList.add('opacity-60');
+                });
+
+                btnElement.className = 'option-answer-btn game-btn bg-emerald-600 border-emerald-700 text-white font-bold text-sm sm:text-lg py-3.5 px-4 sm:py-5 sm:px-6 rounded-3xl border-4 flex-1 scale-[1.015] h-auto min-h-[76px] sm:min-h-[88px] whitespace-normal break-words leading-snug flex items-center justify-center text-center z-10 transition-transform duration-200 shadow-2xl';
+
+                const rect = btnElement.getBoundingClientRect();
+                burstPounamuConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float', 'error-shake');
+                charEl.classList.add('animate-bounce-fast');
+
+                const isLastQuestion = GameState.currentQuestionIndex >= level.questions.length - 1;
+                showFeedbackBanner('takeaway', '✨ Schema Takeaway — Mastery Unlocked!', currentQ.successMsg, isLastQuestion);
+
+                const feedbackBanner = document.getElementById('feedback-banner');
+                SpeechEngine.speak(currentQ.successMsg, null, feedbackBanner);
+            } else {
+                // Phase 7: Double-tap red-lockout prevention via dataset.baseClass + dataset.cooldown
+                if (btnElement.dataset.cooldown === 'true') return;
+                btnElement.dataset.cooldown = 'true';
+                SoundManager.playError();
+
+                btnElement.className = 'option-answer-btn game-btn bg-rose-600 border-rose-700 text-white font-bold text-sm sm:text-lg py-3.5 px-4 sm:py-5 sm:px-6 rounded-3xl border-4 flex-1 h-auto min-h-[76px] sm:min-h-[88px] whitespace-normal break-words leading-snug flex items-center justify-center text-center shadow-lg';
+
+                scheduleSafeTimer(() => {
+                    if (!GameState.hasMasteredCurrentQuestion && btnElement.isConnected) {
+                        btnElement.className = btnElement.dataset.baseClass;
+                        btnElement.dataset.cooldown = 'false';
+                    }
+                }, 650);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                void charEl.offsetWidth;
+                charEl.classList.add('error-shake');
+                scheduleSafeTimer(() => {
+                    if (charEl && !GameState.hasMasteredCurrentQuestion) {
+                        charEl.classList.remove('error-shake');
+                        charEl.classList.add('animate-float');
+                    }
+                }, 420);
+
+                showFeedbackBanner('clue', '🔎 Field Clue — Look Closer!', currentQ.hint, false);
+                SpeechEngine.speak(`Field clue: ${currentQ.hint}`, null, document.getElementById('feedback-banner'));
+            }
+        }
+
+        // Phase 3: Idempotent Self-Paced Advance Handler (guarded by mastery + advance + transitioning flags)
+        function advanceAfterMastery() {
+            if (GameState.currentScreen !== 'level') return;
+            if (!GameState.hasMasteredCurrentQuestion || GameState.hasAdvancedCurrentQuestion || GameState.isTransitioning) return;
+
+            GameState.hasAdvancedCurrentQuestion = true;
+            GameState.isTransitioning = true;
+            SpeechEngine.stop();
+
+            const level = GameState.currentLevelObj;
+            if (!level) return;
+
+            if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                const loader = document.getElementById('loading-overlay');
+                loader.classList.remove('hidden', 'pointer-events-none');
+                loader.classList.add('flex', 'pointer-events-auto');
+                scheduleSafeTimer(() => loader.classList.remove('opacity-0'), 15);
+
+                scheduleSafeTimer(() => {
+                    if (GameState.currentScreen !== 'level') {
+                        hideLoadingOverlayImmediate();
+                        return;
+                    }
+                    GameState.currentQuestionIndex++;
+                    loadLevel(level, true);
+                }, 460);
+            } else {
+                GameState.isTransitioning = false;
+                GameState.completedLevels.add(level.id);
+                if (GameState.savedProgressLevel === level.id && level.id < levelsData.length) {
+                    GameState.savedProgressLevel = level.id + 1;
+                }
+                if (!GameState.qaUnlockedAll) {
+                    GameState.unlockedLevel = GameState.savedProgressLevel;
+                }
+
+                if (level.id === levelsData.length) {
+                    const modal = document.getElementById('modal-finale');
+                    modal.classList.remove('hidden');
+                    scheduleSafeTimer(() => document.getElementById('finale-box').classList.remove('scale-90'), 15);
+                    SpeechEngine.speak("Tino Pai Rawa Atu! You have mastered all fifty concepts in Kākāpō's Advanced English Reading and Writing Journey!");
+                } else {
+                    const modal = document.getElementById('modal-success');
+                    modal.classList.remove('hidden');
+                    scheduleSafeTimer(() => document.getElementById('success-box').classList.remove('scale-90'), 15);
+                    SpeechEngine.speak("Ka pai! Chapter complete! Your author's toolkit is growing stronger.");
+                }
+            }
+        }
+
+        function returnToHub() {
+            clearPendingTimers();
+            hideLoadingOverlayImmediate();
+            SpeechEngine.stop();
+
+            GameState.currentScreen = 'hub';
+            GameState.isTransitioning = false;
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+
+            document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+            document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+            renderHub();
+        }
+
+        // Phase 7: Full Progress & QA Reset Helper
+        function restartJourneyAndResetQa() {
+            clearPendingTimers();
+            hideLoadingOverlayImmediate();
+            SpeechEngine.stop();
+
+            GameState.unlockedLevel = 1;
+            GameState.savedProgressLevel = 1;
+            GameState.qaUnlockedAll = false;
+            GameState.completedLevels.clear();
+            GameState.masteredConcepts.clear();
+
+            const qaBtn = document.getElementById('btn-qa-unlock');
+            if (qaBtn) {
+                qaBtn.textContent = '🔓 QA Unlock All: OFF';
+                qaBtn.classList.remove('bg-amber-100', 'border-amber-400', 'text-amber-950');
+                qaBtn.classList.add('bg-teal-50', 'border-teal-300', 'text-teal-900');
+            }
+
+            closeAllModals(false);
+            if (GameState.currentScreen !== 'hub') {
+                returnToHub();
+            } else {
+                renderHub();
+            }
+        }
+
+        function closeAllModals(stopAudio = true) {
+            if (stopAudio) SpeechEngine.stop();
+            const pairs = [
+                ['modal-educator', 'educator-box'],
+                ['modal-success', 'success-box'],
+                ['modal-finale', 'finale-box']
+            ];
+            pairs.forEach(([modalId, boxId]) => {
+                const modal = document.getElementById(modalId);
+                const box = document.getElementById(boxId);
+                if (modal && !modal.classList.contains('hidden')) {
+                    if (box) box.classList.add('scale-90');
+                    scheduleSafeTimer(() => modal.classList.add('hidden'), 180);
+                }
+            });
+        }
+
+        /* =====================================================================
+           8. SINGLE-BOUND EVENT LISTENERS & INITIALISATION (Phases 0, 5 & 7)
+           ===================================================================== */
+        window.onload = () => {
+            // Mount Flagship Kākāpō SVG on Hub & Finale via safe cloneNode(true)
+            mountTemplateSvg(document.getElementById('hub-kakapo-badge'), 'svg-kakapo', 'w-full h-full drop-shadow-xl');
+            mountTemplateSvg(document.getElementById('finale-kakapo'), 'svg-kakapo', 'w-28 h-28 sm:w-36 sm:h-36 drop-shadow-xl');
+
+            // QA Unlock All Toggle (preserving earned progress in savedProgressLevel)
+            document.getElementById('btn-qa-unlock')?.addEventListener('click', (e) => {
+                GameState.qaUnlockedAll = !GameState.qaUnlockedAll;
+                const btn = e.currentTarget;
+                if (GameState.qaUnlockedAll) {
+                    GameState.unlockedLevel = levelsData.length;
+                    btn.textContent = '🔓 QA Unlock All: ON';
+                    btn.classList.remove('bg-teal-50', 'border-teal-300', 'text-teal-900');
+                    btn.classList.add('bg-amber-100', 'border-amber-400', 'text-amber-950');
+                } else {
+                    GameState.unlockedLevel = GameState.savedProgressLevel;
+                    btn.textContent = '🔓 QA Unlock All: OFF';
+                    btn.classList.remove('bg-amber-100', 'border-amber-400', 'text-amber-950');
+                    btn.classList.add('bg-teal-50', 'border-teal-300', 'text-teal-900');
+                }
+                renderHub();
+            });
+
+            // Hub Reset Progress Button
+            document.getElementById('btn-reset-hub')?.addEventListener('click', () => {
+                restartJourneyAndResetQa();
+            });
+
+            // Permanently Unblocked Back Button
+            document.getElementById('btn-back')?.addEventListener('click', () => {
+                returnToHub();
+            });
+
+            // Self-Paced Advance Button
+            document.getElementById('btn-next-brief')?.addEventListener('click', () => {
+                advanceAfterMastery();
+            });
+
+            // Listen to Feedback Replay Toggle
+            document.getElementById('btn-listen-feedback')?.addEventListener('click', () => {
+                if (!GameState.lastFeedbackSpokenText) return;
+                SpeechEngine.toggleSpeak(GameState.lastFeedbackSpokenText, document.getElementById('feedback-banner'));
+            });
+
+            // Chapter Complete Modal Next Button
+            document.getElementById('btn-next')?.addEventListener('click', () => {
+                closeAllModals(true);
+                returnToHub();
+            });
+
+            // Finale Restart Button (Full Reset)
+            document.getElementById('btn-restart')?.addEventListener('click', () => {
+                restartJourneyAndResetQa();
+            });
+
+            // Top-Right Speech Button (Unified toggleSpeak)
+            document.getElementById('btn-speech')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    SpeechEngine.toggleSpeak(document.getElementById('hub-instruction').textContent, document.getElementById('hub-instruction'));
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.toggleSpeak(q.instruction, document.getElementById('instruction-box'));
+                }
+            });
+
+            // Top-Right Speed Cycle Button
+            document.getElementById('btn-speed')?.addEventListener('click', () => {
+                const mode = SpeechPacing.cycle();
+                document.getElementById('speed-icon').textContent = mode.icon;
+                document.getElementById('speed-label').textContent = mode.label;
+                document.getElementById('speed-short').textContent = mode.short;
+                document.getElementById('btn-speed').title = mode.title;
+
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    SpeechEngine.speak(document.getElementById('hub-instruction').textContent, null, document.getElementById('hub-instruction'));
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.speak(q.instruction, null, document.getElementById('instruction-box'));
+                }
+            });
+
+            // Prompt Box Click & Keyboard (Enter / Space) Narration Toggle
+            const instructionBox = document.getElementById('instruction-box');
+            if (instructionBox) {
+                const triggerPromptNarration = () => {
+                    if (GameState.isTransitioning) return;
+                    if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                        const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                        SpeechEngine.toggleSpeak(q.instruction, instructionBox);
+                    }
+                };
+                instructionBox.addEventListener('click', triggerPromptNarration);
+                instructionBox.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        triggerPromptNarration();
+                    }
+                });
+            }
+
+            // Educator Notes Modal Open / Close (Auto-halt speech)
+            document.getElementById('btn-educator')?.addEventListener('click', () => {
+                SpeechEngine.stop();
+                SpeechEngine.loadVoices();
+                document.getElementById('modal-educator').classList.remove('hidden');
+                scheduleSafeTimer(() => document.getElementById('educator-box').classList.remove('scale-90'), 15);
+            });
+
+            document.getElementById('btn-close-educator')?.addEventListener('click', () => {
+                closeAllModals(true);
+            });
+
+            // Voice Selector & Literacy Test Read-Aloud Sample
+            document.getElementById('voice-select')?.addEventListener('change', (e) => {
+                SpeechEngine.userSelectedVoiceURI = e.target.value;
+                SpeechEngine.loadVoices();
+            });
+
+            document.getElementById('btn-test-voice')?.addEventListener('click', (e) => {
+                const sample = "Kia ora! Welcome to Kākāpō's Advanced English Reading and Writing Journey for NZC Levels 3–4 across Aotearoa—exploring pūrākau, kererū imagery, family taonga, whānau debates, and mana.";
+                SpeechEngine.toggleSpeak(sample, e.currentTarget);
+            });
+
+            // Decoupled SFX & Music Controls
+            document.getElementById('btn-sfx')?.addEventListener('click', () => SoundManager.toggleSfx());
+            document.getElementById('btn-music')?.addEventListener('click', () => SoundManager.toggleMusic());
+
+            // Global Click Feedback (respecting data-silent-click="true")
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.game-btn');
+                if (btn && btn.dataset.silentClick !== 'true') {
+                    SoundManager.playClick();
+                }
+            });
+
+            // Global Keyboard Shortcuts: Escape closes modals; Enter advances after mastery
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const anyModalOpen = ['modal-educator', 'modal-success', 'modal-finale']
+                        .some(id => !document.getElementById(id)?.classList.contains('hidden'));
+                    if (anyModalOpen) {
+                        e.preventDefault();
+                        closeAllModals(true);
+                    }
+                    return;
+                }
+                if (e.key === 'Enter' && GameState.currentScreen === 'level' && GameState.hasMasteredCurrentQuestion) {
+                    const activeTag = document.activeElement?.tagName;
+                    if (document.activeElement?.id === 'instruction-box') return;
+                    if (activeTag === 'SELECT') return;
+                    const anyModalOpen = ['modal-educator', 'modal-success', 'modal-finale']
+                        .some(id => !document.getElementById(id)?.classList.contains('hidden'));
+                    if (!anyModalOpen) {
+                        e.preventDefault();
+                        advanceAfterMastery();
+                    }
+                }
+            });
+
+            SpeechEngine.loadVoices();
+            renderHub();
+        };
+    </script>
+</body>
+</html>
